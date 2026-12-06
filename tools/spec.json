@@ -1,0 +1,134 @@
+{
+ "scale": {
+  "v": 1.3,
+  "src": "user"
+ },
+ "length": {
+  "v": 2.8,
+  "src": "user"
+ },
+ "width": {
+  "v": 1.55,
+  "src": "user"
+ },
+ "height": {
+  "v": 1.4,
+  "src": "user"
+ },
+ "wheelbase": {
+  "v": 1.75,
+  "src": "user"
+ },
+ "tyre_diameter_f": {
+  "v": 0.63,
+  "src": "user"
+ },
+ "tyre_diameter_r": {
+  "v": 0.71,
+  "src": "user"
+ },
+ "ground_clearance": {
+  "v": 0.22,
+  "src": "image"
+ },
+ "rim_inch": {
+  "v": 14,
+  "src": "image"
+ },
+ "tyre_width_r": {
+  "v": 0.27,
+  "src": "image"
+ },
+ "axle_rise_r_image": {
+  "v": 0.053,
+  "src": "image"
+ },
+ "tyre_width_f": {
+  "v": 0.2,
+  "src": "assumption"
+ },
+ "track_f": {
+  "v": 1.28,
+  "src": "assumption"
+ },
+ "track_r": {
+  "v": 1.28,
+  "src": "assumption"
+ },
+ "mass_body": {
+  "v": 700,
+  "src": "assumption"
+ },
+ "driver_mass": {
+  "v": 75,
+  "src": "assumption"
+ },
+ "cg_front": {
+  "v": 0.4,
+  "src": "assumption"
+ },
+ "power_kw": {
+  "v": 104,
+  "src": "assumption"
+ },
+ "power_rpm": {
+  "v": 8500,
+  "src": "assumption"
+ },
+ "torque_peak": {
+  "v": 130,
+  "src": "assumption"
+ },
+ "torque_rpm": {
+  "v": 6500,
+  "src": "assumption"
+ },
+ "idle_rpm": {
+  "v": 1200,
+  "src": "assumption"
+ },
+ "limiter_rpm": {
+  "v": 9000,
+  "src": "assumption"
+ },
+ "gearbox": {
+  "v": "sequential",
+  "src": "assumption"
+ },
+ "gear_count": {
+  "v": 6,
+  "src": "assumption"
+ },
+ "drive": {
+  "v": "AWD",
+  "src": "assumption"
+ },
+ "awd_front_share": {
+  "v": 0.4,
+  "src": "assumption"
+ },
+ "travel_f": {
+  "v": 0.28,
+  "src": "assumption"
+ },
+ "travel_r": {
+  "v": 0.3,
+  "src": "assumption"
+ },
+ "travel_bump_share": {
+  "v": 0.5,
+  "src": "assumption"
+ },
+ "cd": {
+  "v": 0.8,
+  "src": "assumption"
+ },
+ "abs": {
+  "v": 0,
+  "src": "assumption"
+ },
+ "top_speed_kmh": {
+  "v": 130,
+  "src": "assumption"
+ }
+}

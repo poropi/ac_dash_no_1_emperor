@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.01.08.00">
+    <object class="EventFolder" id="{ce1eea28-dc7d-59bb-bf82-40b7248c49e1}">
+        <property name="name">
+            <value>dash_emperor</value>
+        </property>
+        <relationship name="folder">
+            <destination>{d3721fc3-d511-4234-a503-e2362da7f3f4}</destination>
+        </relationship>
+    </object>
+</objects>

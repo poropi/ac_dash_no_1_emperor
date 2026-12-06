@@ -1,0 +1,16 @@
+[project]
+name = "ac-dash-emperor-tools"
+version = "0.0.0"
+description = "Assetto Corsa MOD (Dash Emperor buggy): build, physics and validation tools. Not a package; tools/ is run as scripts."
+dependencies = ["numpy", "Pillow", "matplotlib"]
+
+[project.optional-dependencies]
+# pytest で tests/ を回す。lupa は tests/test_probe_sim.py（EmperorProbe.lua を作り物の API で回す）だけが使い、無ければその試験は飛ばす
+test = ["pytest", "lupa"]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools", "tools/ac"]

@@ -1,0 +1,82 @@
+{
+ "scale": 1.0,
+ "tol_m": 0.0001,
+ "objects": 337,
+ "meshes": 267,
+ "max_vertex_error_m": 0.0,
+ "failures": [
+  {
+   "what": "新しい方に無いオブジェクト",
+   "names": [
+    "Tail light flutes"
+   ]
+  },
+  {
+   "what": "新しい方で増えたオブジェクト",
+   "names": [
+    "Tail light flutes BRAKE_L",
+    "Tail light flutes BRAKE_R",
+    "Tail light flutes REVERSE_L",
+    "Tail light flutes REVERSE_R",
+    "Tail light flutes TAIL_L",
+    "Tail light flutes TAIL_R"
+   ]
+  },
+  {
+   "what": "マテリアルが違う",
+   "name": "Fluted headlamp reflectors",
+   "old": [
+    "chrome"
+   ],
+   "new": [
+    "glass_head_reflector"
+   ]
+  },
+  {
+   "what": "polys の数が違う",
+   "name": "LIGHT_HEAD_L",
+   "old": 50,
+   "new": 242
+  },
+  {
+   "what": "tris の数が違う",
+   "name": "LIGHT_HEAD_L",
+   "old": 140,
+   "new": 524
+  },
+  {
+   "what": "頂点数が違う",
+   "name": "LIGHT_HEAD_L",
+   "old": 72,
+   "new": 312
+  },
+  {
+   "what": "UV の値が違う",
+   "name": "LIGHT_HEAD_L",
+   "layer": "UVMap"
+  },
+  {
+   "what": "polys の数が違う",
+   "name": "LIGHT_HEAD_R",
+   "old": 50,
+   "new": 242
+  },
+  {
+   "what": "tris の数が違う",
+   "name": "LIGHT_HEAD_R",
+   "old": 140,
+   "new": 524
+  },
+  {
+   "what": "頂点数が違う",
+   "name": "LIGHT_HEAD_R",
+   "old": 72,
+   "new": 312
+  },
+  {
+   "what": "UV の値が違う",
+   "name": "LIGHT_HEAD_R",
+   "layer": "UVMap"
+  }
+ ]
+}

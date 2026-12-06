@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.01.05.00">
+    <object class="Bank" id="{d8846ce4-382b-5523-b9a6-7be44cb15be2}">
+        <property name="name">
+            <value>dash_emperor</value>
+        </property>
+        <relationship name="folder">
+            <destination>{39a32fe3-f97b-4316-9cb9-8f1146258ad2}</destination>
+        </relationship>
+        <relationship name="buildSettings">
+            <destination>{132eea58-3d6f-584c-902a-ce5f06948249}</destination>
+            <destination>{516b7742-d126-5130-8a0f-e23c4a862ac5}</destination>
+            <destination>{46f49552-e9e0-5c6f-902f-f2c17f569bc4}</destination>
+        </relationship>
+        <relationship name="buildHash">
+            <destination>{e2898f21-5d5e-52bc-8e47-dae60dcc0664}</destination>
+        </relationship>
+    </object>
+    <object class="DesktopBuildSetting" id="{132eea58-3d6f-584c-902a-ce5f06948249}">
+        <relationship name="compressionSettings">
+            <destination>{27dcebeb-66c6-5f78-b161-614797079c25}</destination>
+            <destination>{f15f5498-4027-58b7-994b-199678111b62}</destination>
+            <destination>{c2080f66-6b9f-5045-875e-193847bc2348}</destination>
+        </relationship>
+        <relationship name="activeCompressionSetting">
+            <destination>{c2080f66-6b9f-5045-875e-193847bc2348}</destination>
+        </relationship>
+        <relationship name="buildHash">
+            <destination>{56f0879f-443a-5055-bc5f-e6909691a652}</destination>
+        </relationship>
+    </object>
+    <object class="PlayStationBuildSetting" id="{516b7742-d126-5130-8a0f-e23c4a862ac5}">
+        <relationship name="compressionSettings">
+            <destination>{1626853c-881c-5c2f-95bf-4b27d19a8d8c}</destination>
+            <destination>{33dde8ee-402e-540b-a058-a9de1b745934}</destination>
+            <destination>{fc606ae8-39db-52b6-ad5b-0ebdc986860d}</destination>
+            <destination>{2f917e84-cc23-53f6-8cc4-ddd8f0094fdf}</destination>
+        </relationship>
+        <relationship name="activeCompressionSetting">
+            <destination>{2f917e84-cc23-53f6-8cc4-ddd8f0094fdf}</destination>
+        </relationship>
+        <relationship name="buildHash">
+            <destination>{5ebda96d-6762-5c00-b406-ebc26bc1e609}</destination>
+        </relationship>
+    </object>
+    <object class="XboxOneBuildSetting" id="{46f49552-e9e0-5c6f-902f-f2c17f569bc4}">
+        <relationship name="compressionSettings">
+            <destination>{2c8397ad-d524-5fcd-8c26-9cf3eee2b02e}</destination>
+            <destination>{3387993e-07e9-5ed0-b331-aacccf0d62c6}</destination>
+            <destination>{85742a10-5f49-55fb-aefc-711a4eb5a134}</destination>
+            <destination>{4158680c-aeff-5eef-a529-ba428527e974}</destination>
+        </relationship>
+        <relationship name="activeCompressionSetting">
+            <destination>{4158680c-aeff-5eef-a529-ba428527e974}</destination>
+        </relationship>
+        <relationship name="buildHash">
+            <destination>{ecc825d4-740a-510f-ba61-ec0d5349842a}</destination>
+        </relationship>
+    </object>
+    <object class="BankBuildHash" id="{e2898f21-5d5e-52bc-8e47-dae60dcc0664}" />
+    <object class="LossyCompressionSetting" id="{27dcebeb-66c6-5f78-b161-614797079c25}">
+        <property name="type">
+            <value>Vorbis</value>
+        </property>
+    </object>
+    <object class="PCMCompressionSetting" id="{f15f5498-4027-58b7-994b-199678111b62}">
+        <property name="type">
+            <value>ADPCM</value>
+        </property>
+    </object>
+    <object class="PCMCompressionSetting" id="{c2080f66-6b9f-5045-875e-193847bc2348}">
+        <property name="type">
+            <value>PCM</value>
+        </property>
+    </object>
+    <object class="BankBuildHash" id="{56f0879f-443a-5055-bc5f-e6909691a652}" />
+    <object class="LossyCompressionSetting" id="{1626853c-881c-5c2f-95bf-4b27d19a8d8c}">
+        <property name="type">
+            <value>AT9</value>
+        </property>
+    </object>
+    <object class="LossyCompressionSetting" id="{33dde8ee-402e-540b-a058-a9de1b745934}">
+        <property name="type">
+            <value>Vorbis</value>
+        </property>
+    </object>
+    <object class="PCMCompressionSetting" id="{fc606ae8-39db-52b6-ad5b-0ebdc986860d}">
+        <property name="type">
+            <value>ADPCM</value>
+        </property>
+    </object>
+    <object class="PCMCompressionSetting" id="{2f917e84-cc23-53f6-8cc4-ddd8f0094fdf}">
+        <property name="type">
+            <value>PCM</value>
+        </property>
+    </object>
+    <object class="BankBuildHash" id="{5ebda96d-6762-5c00-b406-ebc26bc1e609}" />
+    <object class="LossyCompressionSetting" id="{2c8397ad-d524-5fcd-8c26-9cf3eee2b02e}">
+        <property name="type">
+            <value>XMA</value>
+        </property>
+    </object>
+    <object class="LossyCompressionSetting" id="{3387993e-07e9-5ed0-b331-aacccf0d62c6}">
+        <property name="type">
+            <value>Vorbis</value>
+        </property>
+    </object>
+    <object class="PCMCompressionSetting" id="{85742a10-5f49-55fb-aefc-711a4eb5a134}">
+        <property name="type">
+            <value>ADPCM</value>
+        </property>
+    </object>
+    <object class="PCMCompressionSetting" id="{4158680c-aeff-5eef-a529-ba428527e974}">
+        <property name="type">
+            <value>PCM</value>
+        </property>
+    </object>
+    <object class="BankBuildHash" id="{ecc825d4-740a-510f-ba61-ec0d5349842a}" />
+</objects>

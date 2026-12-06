@@ -1,0 +1,32 @@
+{
+ "scale": 1.0,
+ "tol_m": 0.0001,
+ "objects": 337,
+ "meshes": 268,
+ "max_vertex_error_m": 0.0,
+ "failures": [
+  {
+   "what": "polys の数が違う",
+   "name": "Scoop plinth",
+   "old": 34,
+   "new": 93
+  },
+  {
+   "what": "tris の数が違う",
+   "name": "Scoop plinth",
+   "old": 76,
+   "new": 238
+  },
+  {
+   "what": "頂点数が違う",
+   "name": "Scoop plinth",
+   "old": 40,
+   "new": 121
+  },
+  {
+   "what": "UV の値が違う",
+   "name": "Scoop plinth",
+   "layer": "UVMap"
+  }
+ ]
+}

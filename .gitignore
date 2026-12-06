@@ -1,0 +1,27 @@
+.DS_Store
+__pycache__/
+build/
+*.blend1
+.claude/settings.local.json
+.playwright-mcp/
+refs/borrowed/
+export/
+tools/ac/local.env
+design/**/_astra_log*.txt
+design/**/_astra_last_message*.md
+# 音: 元の録音（Pixabay。単体の再配布をしない）と、作り直せる試聴用の WAV は git に入れない（神奈中バス MOD と同じ）
+refs/sound_src/
+design/sound/loopcheck/
+design/sound/audition/
+# build/ の行に隠れる audio/build/（自作の bank と GUIDs.txt）は git に入れる
+!/audio/build/
+# 公開しない（手元には残す。2026-12-06 GitHub 公開の前に決めた）
+# - ネットから保存した参照写真 2 枚（他人の写真）
+refs/dash1_emperor_front34.jpg
+refs/dash1_emperor_rc_front.jpg
+# - Pixabay の録音から作った WAV（音だけを単体で配れない）。MOD の bank（audio/build）は入れる
+design/sound/engine/*
+!design/sound/engine/README.md
+audio/fmod_project/Assets/
+# - Kunos の AC 音 SDK から写した FMOD の手本
+audio/fmod_template/

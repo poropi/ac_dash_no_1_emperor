@@ -1,0 +1,4912 @@
+{
+  "mesh_counts": {
+    "cockpit": 126,
+    "exterior": 268,
+    "driver": 4,
+    "cockpit_triangles": 68608,
+    "exterior_triangles": 223352,
+    "cockpit_max_vertices": 12096
+  },
+  "cockpit_contacts": [],
+  "exterior_contacts": [],
+  "static_clearance": {
+    "dashboard": {
+      "mm": 97.76257,
+      "pair": [
+        "DRIVER:BODY",
+        "Fascia | edge bead"
+      ]
+    },
+    "enclosure": {
+      "mm": 98.30691,
+      "pair": [
+        "DRIVER:BODY",
+        "Fascia | back enclosure"
+      ]
+    },
+    "column": {
+      "mm": 87.51321,
+      "pair": [
+        "DRIVER:BODY",
+        "Column | intermediate shaft"
+      ]
+    },
+    "floor_walls_pedals": {
+      "mm": 0.00091,
+      "pair": [
+        "DRIVER:BODY",
+        "Clutch | perforated pedal"
+      ]
+    },
+    "floor": {
+      "mm": 27.97125,
+      "pair": [
+        "DRIVER:BODY",
+        "Footwell | raised heel plate"
+      ]
+    },
+    "side_wall_L": {
+      "mm": 28.08205,
+      "pair": [
+        "DRIVER:BODY",
+        "Footwell | toe box sides L"
+      ]
+    },
+    "side_wall_R": {
+      "mm": 27.56366,
+      "pair": [
+        "DRIVER:BODY",
+        "Footwell | toe box sides R"
+      ]
+    },
+    "helmet_roof": {
+      "mm": 61.61962,
+      "pair": [
+        "DRIVER:HELMET",
+        "Canopy crown"
+      ]
+    },
+    "helmet_intake": {
+      "mm": 28.68677,
+      "pair": [
+        "DRIVER:HELMET",
+        "Intake bellows"
+      ]
+    },
+    "helmet_cage": {
+      "mm": 45.10028,
+      "pair": [
+        "DRIVER:HELMET",
+        "Chassis cross tubes"
+      ]
+    },
+    "helmet_headrest": {
+      "mm": 27.96095,
+      "pair": [
+        "DRIVER:HELMET",
+        "Bucket | headrest cushion"
+      ]
+    },
+    "cockpit_exterior": {
+      "mm": 2.61673,
+      "pair": [
+        "Liner | enamel side panels",
+        "Main roll cage"
+      ]
+    },
+    "driver_exterior": {
+      "mm": 28.68677,
+      "pair": [
+        "DRIVER:HELMET",
+        "Intake bellows"
+      ]
+    },
+    "脚と前アーム・ピボット": {
+      "mm": 71.50345,
+      "pair": [
+        "脚・靴",
+        "PivotClevis_RF"
+      ]
+    },
+    "脚とダンパー・ばね": {
+      "mm": 76.06958,
+      "pair": [
+        "脚・靴",
+        "ShockTower_LF"
+      ]
+    },
+    "脚とタイロッド・継手": {
+      "mm": 167.96838,
+      "pair": [
+        "脚・靴",
+        "ToeRod_LF"
+      ]
+    },
+    "脚とノーズ裏面": {
+      "mm": 200.4979,
+      "pair": [
+        "脚・靴",
+        "Bonnet return R"
+      ]
+    },
+    "脚と前デフ": {
+      "mm": 55.22133,
+      "pair": [
+        "脚・靴",
+        "Front drive casing"
+      ]
+    },
+    "足元と前デフ": {
+      "mm": 17.24582,
+      "pair": [
+        "Footwell | raised heel plate",
+        "Front drive casing"
+      ]
+    },
+    "足元と前足まわり": {
+      "mm": 32.30672,
+      "pair": [
+        "Footwell | toe box sides",
+        "PivotClevis_LF"
+      ]
+    },
+    "足元とノーズ": {
+      "mm": 118.62898,
+      "pair": [
+        "Footwell | scuttle underside",
+        "Scuttle shelf R"
+      ]
+    },
+    "床と仮床": {
+      "mm": 3.89999,
+      "pair": [
+        "Footwell | aluminium pan",
+        "INTERIOR_PLACEHOLDER"
+      ]
+    },
+    "床と下回り": {
+      "mm": 17.24582,
+      "pair": [
+        "Footwell | raised heel plate",
+        "Front drive casing"
+      ]
+    },
+    "外装・仮床": {
+      "mm": 3.89999,
+      "pair": [
+        "Footwell | aluminium pan",
+        "INTERIOR_PLACEHOLDER"
+      ]
+    },
+    "外装・ケージ・車台管": {
+      "mm": 2.61673,
+      "pair": [
+        "Liner | enamel side panels",
+        "Main roll cage"
+      ]
+    },
+    "外装・キャノピー・枠": {
+      "mm": 11.64633,
+      "pair": [
+        "Fascia | back enclosure",
+        "Formed windscreen"
+      ]
+    },
+    "外装・車輪・懸架": {
+      "mm": 32.30672,
+      "pair": [
+        "Footwell | toe box sides",
+        "PivotClevis_LF"
+      ]
+    },
+    "外装・エンジン・変速機・排気": {
+      "mm": 69.56274,
+      "pair": [
+        "Bucket | upholstered shell",
+        "Remote air intake"
+      ]
+    },
+    "外装・その他の外装": {
+      "mm": 17.24582,
+      "pair": [
+        "Footwell | raised heel plate",
+        "Front drive casing"
+      ]
+    }
+  },
+  "seat": {
+    "Shoulder slot surrounds": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | upholstered shell": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | thoracic cushion": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | thigh cushion": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | sliding runners": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | side mounts": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | runner shoes": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | runner bolts": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | pelvis cushion": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | lumbar cushion": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | headrest cushion": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | bound seams": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    },
+    "Bucket | belt mount plates": {
+      "intersections": 0,
+      "maximum_sink_mm": 0.0
+    }
+  },
+  "harness": {
+    "Harness | thumb release": {
+      "maximum_sample_mm": 7.844,
+      "maximum_upper_mm": 7.845,
+      "intersections": 0
+    },
+    "Harness | shoulder R": {
+      "maximum_sample_mm": 8.067,
+      "maximum_upper_mm": 8.32,
+      "intersections": 0
+    },
+    "Harness | shoulder L": {
+      "maximum_sample_mm": 8.322,
+      "maximum_upper_mm": 8.593,
+      "intersections": 0
+    },
+    "Harness | shoulder adjusters": {
+      "maximum_sample_mm": 6.981,
+      "maximum_upper_mm": 7.178,
+      "intersections": 0
+    },
+    "Harness | rotary buckle": {
+      "maximum_sample_mm": 8.781,
+      "maximum_upper_mm": 9.049,
+      "intersections": 0
+    },
+    "Harness | latch tongues": {
+      "maximum_sample_mm": 6.077,
+      "maximum_upper_mm": 6.345,
+      "intersections": 0
+    },
+    "Harness | lap R": {
+      "maximum_sample_mm": 5.489,
+      "maximum_upper_mm": 5.789,
+      "intersections": 0
+    },
+    "Harness | lap L": {
+      "maximum_sample_mm": 5.489,
+      "maximum_upper_mm": 5.789,
+      "intersections": 0
+    },
+    "Harness | lap adjusters": {
+      "maximum_sample_mm": 6.597,
+      "maximum_upper_mm": 6.874,
+      "intersections": 0
+    }
+  },
+  "sole_pedal_mm": {
+    "Clutch": 0.00091,
+    "Throttle": 0.00099
+  },
+  "sole_tread_mm": {
+    "Clutch": 0.00091,
+    "Throttle": 0.00099
+  },
+  "boot_tread_mm": {
+    "Clutch": 0.00091,
+    "Throttle": 0.00099
+  },
+  "rim_sight": {
+    "rim_top_world": [
+      1.0727906369089066e-17,
+      0.3988460302352905,
+      1.1490598917007446
+    ],
+    "slope": -0.15749935567579917,
+    "road_from_eye_m": 7.733901191594556,
+    "road_world_y_m": 7.694494236352399,
+    "panel_vertical_margin_mm": 20.3218,
+    "highest_panel_part": "Fascia | edge bead",
+    "crosses_windscreen": true,
+    "blocking_meshes": []
+  },
+  "nose_legs_abs_x_mm": 132.9083,
+  "floor_top_m": 0.47261500358581543,
+  "neutral_fingers_to_leather_mm": {
+    "L_Index": 0.52928,
+    "R_Index": 0.52921,
+    "L_Middle": 0.76611,
+    "R_Middle": 0.76608,
+    "L_Ring": 0.77501,
+    "R_Ring": 0.775,
+    "L_Pinkie": 0.74408,
+    "R_Pinkie": 0.74395,
+    "L_Thumb": 0.6486,
+    "R_Thumb": 0.64851
+  },
+  "steering": {
+    "table": [
+      {
+        "degrees": -270,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "reachable": true,
+        "wheel": {
+          "腿・膝・腹": 33.78738,
+          "その他の固定部位": 286.76639,
+          "手袋": 0.17081,
+          "前腕": 36.37205,
+          "上腕": 126.64197
+        },
+        "arms": {
+          "手袋": {
+            "風防": 29.47431,
+            "ケージ": 284.63698,
+            "計器盤": 133.38837,
+            "内張り": 342.71195,
+            "腿・膝・腹": 12.89471
+          },
+          "前腕": {
+            "風防": 39.40896,
+            "ケージ": 156.3187,
+            "計器盤": 223.22944,
+            "内張り": 221.21964,
+            "腿・膝・腹": 25.17469
+          },
+          "上腕": {
+            "風防": 112.95399,
+            "ケージ": 154.57122,
+            "計器盤": 284.75348,
+            "内張り": 204.89347,
+            "腿・膝・腹": 0.95342
+          }
+        },
+        "arm_exterior_contacts": [],
+        "wheel_crossings": [],
+        "opposite_arms_mm": 213.76321,
+        "arms_core_crossings": {
+          "手袋": 0,
+          "前腕": 0,
+          "上腕": 0
+        },
+        "opposite_arm_crossings": 0,
+        "arm_exterior": {
+          "mm": 29.47431,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 2.48769,
+          "part": "Harness | shoulder R"
+        },
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 9.422,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        }
+      },
+      {
+        "degrees": -240,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 13.731
+        },
+        "reachable": false,
+        "wheel": {
+          "腿・膝・腹": 33.78738,
+          "その他の固定部位": 286.76641
+        },
+        "arms": null,
+        "arm_exterior_contacts": null,
+        "wheel_crossings": null,
+        "opposite_arms_mm": null
+      },
+      {
+        "degrees": -210,
+        "reach_deficit_mm": {
+          "L": 22.014,
+          "R": 34.569
+        },
+        "reachable": false,
+        "wheel": {
+          "腿・膝・腹": 33.78738,
+          "その他の固定部位": 286.76641
+        },
+        "arms": null,
+        "arm_exterior_contacts": null,
+        "wheel_crossings": null,
+        "opposite_arms_mm": null
+      },
+      {
+        "degrees": -180,
+        "reach_deficit_mm": {
+          "L": 37.494,
+          "R": 37.495
+        },
+        "reachable": false,
+        "wheel": {
+          "腿・膝・腹": 33.78737,
+          "その他の固定部位": 286.7664
+        },
+        "arms": null,
+        "arm_exterior_contacts": null,
+        "wheel_crossings": null,
+        "opposite_arms_mm": null
+      },
+      {
+        "degrees": -150,
+        "reach_deficit_mm": {
+          "L": 34.568,
+          "R": 22.014
+        },
+        "reachable": false,
+        "wheel": {
+          "腿・膝・腹": 33.78742,
+          "その他の固定部位": 286.76641
+        },
+        "arms": null,
+        "arm_exterior_contacts": null,
+        "wheel_crossings": null,
+        "opposite_arms_mm": null
+      },
+      {
+        "degrees": -120,
+        "reach_deficit_mm": {
+          "L": 13.731,
+          "R": 0.0
+        },
+        "reachable": false,
+        "wheel": {
+          "腿・膝・腹": 33.78737,
+          "その他の固定部位": 286.76641
+        },
+        "arms": null,
+        "arm_exterior_contacts": null,
+        "wheel_crossings": null,
+        "opposite_arms_mm": null
+      },
+      {
+        "degrees": -90,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "reachable": true,
+        "wheel": {
+          "腿・膝・腹": 33.78739,
+          "その他の固定部位": 286.76639,
+          "手袋": 0.17075,
+          "前腕": 36.37212,
+          "上腕": 128.6326
+        },
+        "arms": {
+          "手袋": {
+            "風防": 29.47252,
+            "ケージ": 284.63721,
+            "計器盤": 133.38845,
+            "内張り": 342.71173,
+            "腿・膝・腹": 12.45333
+          },
+          "前腕": {
+            "風防": 39.40574,
+            "ケージ": 151.50321,
+            "計器盤": 223.22949,
+            "内張り": 229.23678,
+            "腿・膝・腹": 23.43849
+          },
+          "上腕": {
+            "風防": 114.97458,
+            "ケージ": 151.50321,
+            "計器盤": 298.37073,
+            "内張り": 205.39751,
+            "腿・膝・腹": 0.0
+          }
+        },
+        "arm_exterior_contacts": [],
+        "wheel_crossings": [],
+        "opposite_arms_mm": 213.76313,
+        "arms_core_crossings": {
+          "手袋": 0,
+          "前腕": 0,
+          "上腕": 3
+        },
+        "opposite_arm_crossings": 0,
+        "arm_exterior": {
+          "mm": 29.47252,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 3.616,
+          "part": "Harness | shoulder L"
+        },
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.353,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        }
+      },
+      {
+        "degrees": -60,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "reachable": true,
+        "wheel": {
+          "腿・膝・腹": 33.78739,
+          "その他の固定部位": 286.76641,
+          "手袋": 0.17079,
+          "前腕": 44.13692,
+          "上腕": 160.76156
+        },
+        "arms": {
+          "手袋": {
+            "風防": 53.1572,
+            "ケージ": 192.88064,
+            "計器盤": 129.4541,
+            "内張り": 256.10292,
+            "腿・膝・腹": 4.77233
+          },
+          "前腕": {
+            "風防": 75.55416,
+            "ケージ": 93.37451,
+            "計器盤": 219.06544,
+            "内張り": 149.19087,
+            "腿・膝・腹": 37.48307
+          },
+          "上腕": {
+            "風防": 115.93769,
+            "ケージ": 92.55013,
+            "計器盤": 295.05464,
+            "内張り": 146.38419,
+            "腿・膝・腹": 8.44522
+          }
+        },
+        "arm_exterior_contacts": [],
+        "wheel_crossings": [],
+        "opposite_arms_mm": 220.59575,
+        "arms_core_crossings": {
+          "手袋": 0,
+          "前腕": 0,
+          "上腕": 0
+        },
+        "opposite_arm_crossings": 0,
+        "arm_exterior": {
+          "mm": 53.1572,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.78189,
+          "part": "Harness | shoulder L"
+        },
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        }
+      },
+      {
+        "degrees": -30,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "reachable": true,
+        "wheel": {
+          "腿・膝・腹": 33.78739,
+          "その他の固定部位": 286.76641,
+          "手袋": 0.17076,
+          "前腕": 53.93904,
+          "上腕": 202.78868
+        },
+        "arms": {
+          "手袋": {
+            "風防": 104.58676,
+            "ケージ": 132.67537,
+            "計器盤": 115.33255,
+            "内張り": 176.60462,
+            "腿・膝・腹": 56.51759
+          },
+          "前腕": {
+            "風防": 111.43034,
+            "ケージ": 74.44822,
+            "計器盤": 212.42592,
+            "内張り": 118.54946,
+            "腿・膝・腹": 67.6062
+          },
+          "上腕": {
+            "風防": 190.62018,
+            "ケージ": 74.99817,
+            "計器盤": 336.20858,
+            "内張り": 118.54946,
+            "腿・膝・腹": 12.48628
+          }
+        },
+        "arm_exterior_contacts": [],
+        "wheel_crossings": [],
+        "opposite_arms_mm": 220.72146,
+        "arms_core_crossings": {
+          "手袋": 0,
+          "前腕": 0,
+          "上腕": 0
+        },
+        "opposite_arm_crossings": 0,
+        "arm_exterior": {
+          "mm": 104.58676,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.43875,
+          "part": "Harness | shoulder L"
+        },
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.618,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        }
+      },
+      {
+        "degrees": 0,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "reachable": true,
+        "wheel": {
+          "腿・膝・腹": 33.78738,
+          "その他の固定部位": 286.76639,
+          "手袋": 0.17082,
+          "前腕": 72.24061,
+          "上腕": 229.19117
+        },
+        "arms": {
+          "手袋": {
+            "風防": 156.18332,
+            "ケージ": 161.29044,
+            "計器盤": 112.54156,
+            "内張り": 158.22205,
+            "腿・膝・腹": 124.9166
+          },
+          "前腕": {
+            "風防": 172.27338,
+            "ケージ": 75.52542,
+            "計器盤": 217.17788,
+            "内張り": 115.74638,
+            "腿・膝・腹": 92.05025
+          },
+          "上腕": {
+            "風防": 247.31692,
+            "ケージ": 75.52542,
+            "計器盤": 376.14927,
+            "内張り": 118.50463,
+            "腿・膝・腹": 24.47552
+          }
+        },
+        "arm_exterior_contacts": [],
+        "wheel_crossings": [],
+        "opposite_arms_mm": 220.86175,
+        "arms_core_crossings": {
+          "手袋": 0,
+          "前腕": 0,
+          "上腕": 0
+        },
+        "opposite_arm_crossings": 0,
+        "arm_exterior": {
+          "mm": 177.88586,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.42705,
+          "part": "Harness | shoulder L"
+        },
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        }
+      },
+      {
+        "degrees": 30,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "reachable": true,
+        "wheel": {
+          "腿・膝・腹": 33.78738,
+          "その他の固定部位": 286.76641,
+          "手袋": 0.1706,
+          "前腕": 53.939,
+          "上腕": 202.72036
+        },
+        "arms": {
+          "手袋": {
+            "風防": 104.60012,
+            "ケージ": 132.67542,
+            "計器盤": 115.33273,
+            "内張り": 176.60464,
+            "腿・膝・腹": 53.48859
+          },
+          "前腕": {
+            "風防": 111.79076,
+            "ケージ": 68.73468,
+            "計器盤": 208.96652,
+            "内張り": 124.85059,
+            "腿・膝・腹": 67.05697
+          },
+          "上腕": {
+            "風防": 189.84359,
+            "ケージ": 68.73468,
+            "計器盤": 335.08315,
+            "内張り": 125.0522,
+            "腿・膝・腹": 13.49283
+          }
+        },
+        "arm_exterior_contacts": [],
+        "wheel_crossings": [],
+        "opposite_arms_mm": 221.06,
+        "arms_core_crossings": {
+          "手袋": 0,
+          "前腕": 0,
+          "上腕": 0
+        },
+        "opposite_arm_crossings": 0,
+        "arm_exterior": {
+          "mm": 104.60012,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.8975,
+          "part": "Harness | shoulder L"
+        },
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        }
+      },
+      {
+        "degrees": 60,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "reachable": true,
+        "wheel": {
+          "腿・膝・腹": 33.78738,
+          "その他の固定部位": 286.76641,
+          "手袋": 0.17085,
+          "前腕": 44.13689,
+          "上腕": 163.11949
+        },
+        "arms": {
+          "手袋": {
+            "風防": 53.15769,
+            "ケージ": 192.88093,
+            "計器盤": 129.45434,
+            "内張り": 256.10317,
+            "腿・膝・腹": 5.1824
+          },
+          "前腕": {
+            "風防": 75.56097,
+            "ケージ": 85.97071,
+            "計器盤": 219.06542,
+            "内張り": 142.53079,
+            "腿・膝・腹": 37.32191
+          },
+          "上腕": {
+            "風防": 113.19311,
+            "ケージ": 85.97071,
+            "計器盤": 288.1499,
+            "内張り": 142.53079,
+            "腿・膝・腹": 10.68109
+          }
+        },
+        "arm_exterior_contacts": [],
+        "wheel_crossings": [],
+        "opposite_arms_mm": 220.97977,
+        "arms_core_crossings": {
+          "手袋": 0,
+          "前腕": 0,
+          "上腕": 0
+        },
+        "opposite_arm_crossings": 0,
+        "arm_exterior": {
+          "mm": 53.15769,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.72347,
+          "part": "Harness | shoulder L"
+        },
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.338,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        }
+      },
+      {
+        "degrees": 90,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "reachable": true,
+        "wheel": {
+          "腿・膝・腹": 33.78738,
+          "その他の固定部位": 286.76639,
+          "手袋": 0.17081,
+          "前腕": 36.37205,
+          "上腕": 126.64197
+        },
+        "arms": {
+          "手袋": {
+            "風防": 29.47431,
+            "ケージ": 284.63698,
+            "計器盤": 133.38837,
+            "内張り": 342.71195,
+            "腿・膝・腹": 12.89471
+          },
+          "前腕": {
+            "風防": 39.40896,
+            "ケージ": 156.3187,
+            "計器盤": 223.22944,
+            "内張り": 221.21964,
+            "腿・膝・腹": 25.17469
+          },
+          "上腕": {
+            "風防": 112.95399,
+            "ケージ": 154.57122,
+            "計器盤": 284.75348,
+            "内張り": 204.89347,
+            "腿・膝・腹": 0.95342
+          }
+        },
+        "arm_exterior_contacts": [],
+        "wheel_crossings": [],
+        "opposite_arms_mm": 213.76321,
+        "arms_core_crossings": {
+          "手袋": 0,
+          "前腕": 0,
+          "上腕": 0
+        },
+        "opposite_arm_crossings": 0,
+        "arm_exterior": {
+          "mm": 29.47431,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 2.48769,
+          "part": "Harness | shoulder R"
+        },
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 9.422,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        }
+      },
+      {
+        "degrees": 120,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 13.731
+        },
+        "reachable": false,
+        "wheel": {
+          "腿・膝・腹": 33.78738,
+          "その他の固定部位": 286.76641
+        },
+        "arms": null,
+        "arm_exterior_contacts": null,
+        "wheel_crossings": null,
+        "opposite_arms_mm": null
+      },
+      {
+        "degrees": 150,
+        "reach_deficit_mm": {
+          "L": 22.014,
+          "R": 34.569
+        },
+        "reachable": false,
+        "wheel": {
+          "腿・膝・腹": 33.78738,
+          "その他の固定部位": 286.76641
+        },
+        "arms": null,
+        "arm_exterior_contacts": null,
+        "wheel_crossings": null,
+        "opposite_arms_mm": null
+      },
+      {
+        "degrees": 180,
+        "reach_deficit_mm": {
+          "L": 37.494,
+          "R": 37.495
+        },
+        "reachable": false,
+        "wheel": {
+          "腿・膝・腹": 33.78737,
+          "その他の固定部位": 286.7664
+        },
+        "arms": null,
+        "arm_exterior_contacts": null,
+        "wheel_crossings": null,
+        "opposite_arms_mm": null
+      },
+      {
+        "degrees": 210,
+        "reach_deficit_mm": {
+          "L": 34.568,
+          "R": 22.014
+        },
+        "reachable": false,
+        "wheel": {
+          "腿・膝・腹": 33.78742,
+          "その他の固定部位": 286.76641
+        },
+        "arms": null,
+        "arm_exterior_contacts": null,
+        "wheel_crossings": null,
+        "opposite_arms_mm": null
+      },
+      {
+        "degrees": 240,
+        "reach_deficit_mm": {
+          "L": 13.731,
+          "R": 0.0
+        },
+        "reachable": false,
+        "wheel": {
+          "腿・膝・腹": 33.78737,
+          "その他の固定部位": 286.76641
+        },
+        "arms": null,
+        "arm_exterior_contacts": null,
+        "wheel_crossings": null,
+        "opposite_arms_mm": null
+      },
+      {
+        "degrees": 270,
+        "reach_deficit_mm": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "reachable": true,
+        "wheel": {
+          "腿・膝・腹": 33.78739,
+          "その他の固定部位": 286.76639,
+          "手袋": 0.17075,
+          "前腕": 36.37212,
+          "上腕": 128.6326
+        },
+        "arms": {
+          "手袋": {
+            "風防": 29.47252,
+            "ケージ": 284.63721,
+            "計器盤": 133.38845,
+            "内張り": 342.71173,
+            "腿・膝・腹": 12.45333
+          },
+          "前腕": {
+            "風防": 39.40574,
+            "ケージ": 151.50321,
+            "計器盤": 223.22949,
+            "内張り": 229.23678,
+            "腿・膝・腹": 23.43849
+          },
+          "上腕": {
+            "風防": 114.97458,
+            "ケージ": 151.50321,
+            "計器盤": 298.37073,
+            "内張り": 205.39751,
+            "腿・膝・腹": 0.0
+          }
+        },
+        "arm_exterior_contacts": [],
+        "wheel_crossings": [],
+        "opposite_arms_mm": 213.76313,
+        "arms_core_crossings": {
+          "手袋": 0,
+          "前腕": 0,
+          "上腕": 3
+        },
+        "opposite_arm_crossings": 0,
+        "arm_exterior": {
+          "mm": 29.47252,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 3.616,
+          "part": "Harness | shoulder L"
+        },
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.353,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        }
+      }
+    ],
+    "fine_table": [
+      {
+        "degrees": -90,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 29.47252,
+          "ケージ": 151.50321,
+          "計器盤": 133.38845,
+          "内張り": 205.39751,
+          "腿・膝・腹": 0.0
+        },
+        "arm_exterior": {
+          "mm": 29.47252,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 3.616,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 213.76313,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.353,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17075
+      },
+      {
+        "degrees": -88,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 29.67592,
+          "ケージ": 147.98979,
+          "計器盤": 133.3894,
+          "内張り": 200.89837,
+          "腿・膝・腹": 0.51934
+        },
+        "arm_exterior": {
+          "mm": 29.67592,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 7.02041,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 218.43422,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.366,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17077
+      },
+      {
+        "degrees": -86,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 30.1245,
+          "ケージ": 144.99985,
+          "計器盤": 133.39339,
+          "内張り": 195.29873,
+          "腿・膝・腹": 1.35945
+        },
+        "arm_exterior": {
+          "mm": 30.1245,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.25195,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.46703,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.362,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17074
+      },
+      {
+        "degrees": -84,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 30.83995,
+          "ケージ": 142.59196,
+          "計器盤": 133.3814,
+          "内張り": 189.88572,
+          "腿・膝・腹": 2.09658
+        },
+        "arm_exterior": {
+          "mm": 30.83995,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.15761,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.47942,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.356,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.1708
+      },
+      {
+        "degrees": -82,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 31.72288,
+          "ケージ": 140.80766,
+          "計器盤": 133.37271,
+          "内張り": 184.69196,
+          "腿・膝・腹": 3.00626
+        },
+        "arm_exterior": {
+          "mm": 31.72288,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.12522,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.49092,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.349,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.1709
+      },
+      {
+        "degrees": -80,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 32.80335,
+          "ケージ": 138.85402,
+          "計器盤": 133.3477,
+          "内張り": 179.74573,
+          "腿・膝・腹": 2.39897
+        },
+        "arm_exterior": {
+          "mm": 32.80335,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.09279,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.50165,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.356,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17084
+      },
+      {
+        "degrees": -78,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 34.1559,
+          "ケージ": 132.76601,
+          "計器盤": 133.31946,
+          "内張り": 175.07323,
+          "腿・膝・腹": 2.07097
+        },
+        "arm_exterior": {
+          "mm": 34.1559,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.06038,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.51177,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.332,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17089
+      },
+      {
+        "degrees": -76,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 35.69936,
+          "ケージ": 126.88814,
+          "計器盤": 133.14408,
+          "内張り": 170.69652,
+          "腿・膝・腹": 1.18436
+        },
+        "arm_exterior": {
+          "mm": 35.69936,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.02813,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.52147,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.345,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17078
+      },
+      {
+        "degrees": -74,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 37.16915,
+          "ケージ": 121.35595,
+          "計器盤": 132.93777,
+          "内張り": 166.63407,
+          "腿・膝・腹": 0.97146
+        },
+        "arm_exterior": {
+          "mm": 37.16915,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.99599,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.53086,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17086
+      },
+      {
+        "degrees": -72,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 38.90386,
+          "ケージ": 116.1878,
+          "計器盤": 132.7289,
+          "内張り": 162.89888,
+          "腿・膝・腹": 0.6391
+        },
+        "arm_exterior": {
+          "mm": 38.90386,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.96412,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.54006,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.342,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17076
+      },
+      {
+        "degrees": -70,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 40.85405,
+          "ケージ": 111.39658,
+          "計器盤": 132.4983,
+          "内張り": 159.49843,
+          "腿・膝・腹": 0.90089
+        },
+        "arm_exterior": {
+          "mm": 40.85405,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.93257,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.54919,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17081
+      },
+      {
+        "degrees": -68,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 42.94467,
+          "ケージ": 106.98814,
+          "計器盤": 132.25509,
+          "内張り": 156.434,
+          "腿・膝・腹": 2.28666
+        },
+        "arm_exterior": {
+          "mm": 42.94467,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.90138,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.55835,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17074
+      },
+      {
+        "degrees": -66,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 45.29969,
+          "ケージ": 102.96058,
+          "計器盤": 132.00434,
+          "内張り": 153.65276,
+          "腿・膝・腹": 3.94804
+        },
+        "arm_exterior": {
+          "mm": 45.29969,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.87066,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.56756,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17079
+      },
+      {
+        "degrees": -64,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 47.9121,
+          "ケージ": 99.20882,
+          "計器盤": 131.4493,
+          "内張り": 151.22309,
+          "腿・膝・腹": 3.2937
+        },
+        "arm_exterior": {
+          "mm": 47.9121,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.84042,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.57686,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.619,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.1708
+      },
+      {
+        "degrees": -62,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 50.7788,
+          "ケージ": 95.67359,
+          "計器盤": 130.40399,
+          "内張り": 149.01973,
+          "腿・膝・腹": 3.49015
+        },
+        "arm_exterior": {
+          "mm": 50.7788,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.81082,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.58626,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.595,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17083
+      },
+      {
+        "degrees": -60,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 53.1572,
+          "ケージ": 92.55013,
+          "計器盤": 129.4541,
+          "内張り": 146.38419,
+          "腿・膝・腹": 4.77233
+        },
+        "arm_exterior": {
+          "mm": 53.1572,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.78189,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.59575,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17079
+      },
+      {
+        "degrees": -58,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 55.27566,
+          "ケージ": 89.80735,
+          "計器盤": 128.56773,
+          "内張り": 144.03574,
+          "腿・膝・腹": 6.19206
+        },
+        "arm_exterior": {
+          "mm": 55.27566,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.75361,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.60528,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17073
+      },
+      {
+        "degrees": -56,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 57.62366,
+          "ケージ": 87.41906,
+          "計器盤": 127.71763,
+          "内張り": 142.00976,
+          "腿・膝・腹": 8.28059
+        },
+        "arm_exterior": {
+          "mm": 57.62366,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.72617,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.61484,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17084
+      },
+      {
+        "degrees": -54,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 60.19451,
+          "ケージ": 85.35608,
+          "計器盤": 126.88881,
+          "内張り": 140.27491,
+          "腿・膝・腹": 8.73718
+        },
+        "arm_exterior": {
+          "mm": 60.19451,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.69953,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.62431,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.351,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17076
+      },
+      {
+        "degrees": -52,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 62.98423,
+          "ケージ": 83.58835,
+          "計器盤": 126.08038,
+          "内張り": 138.79882,
+          "腿・膝・腹": 9.08589
+        },
+        "arm_exterior": {
+          "mm": 62.98423,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.67376,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.63367,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17069
+      },
+      {
+        "degrees": -50,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 65.98947,
+          "ケージ": 82.08551,
+          "計器盤": 125.31375,
+          "内張り": 137.52707,
+          "腿・膝・腹": 9.42158
+        },
+        "arm_exterior": {
+          "mm": 65.98947,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.64892,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.64288,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17072
+      },
+      {
+        "degrees": -48,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 69.1209,
+          "ケージ": 80.82183,
+          "計器盤": 124.61828,
+          "内張り": 136.17678,
+          "腿・膝・腹": 9.71423
+        },
+        "arm_exterior": {
+          "mm": 69.1209,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.62508,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.65186,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17082
+      },
+      {
+        "degrees": -46,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 72.41585,
+          "ケージ": 79.76817,
+          "計器盤": 124.02516,
+          "内張り": 135.01145,
+          "腿・膝・腹": 9.97948
+        },
+        "arm_exterior": {
+          "mm": 72.41585,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.60233,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.66059,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17079
+      },
+      {
+        "degrees": -44,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 75.91729,
+          "ケージ": 78.89225,
+          "計器盤": 123.36127,
+          "内張り": 134.00315,
+          "腿・膝・腹": 10.23143
+        },
+        "arm_exterior": {
+          "mm": 75.91729,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.5807,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.66905,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17079
+      },
+      {
+        "degrees": -42,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 79.62091,
+          "ケージ": 78.14555,
+          "計器盤": 122.64484,
+          "内張り": 131.4586,
+          "腿・膝・腹": 10.48271
+        },
+        "arm_exterior": {
+          "mm": 79.62091,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.55955,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.67723,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17081
+      },
+      {
+        "degrees": -40,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 83.48091,
+          "ケージ": 77.37656,
+          "計器盤": 122.09362,
+          "内張り": 128.36717,
+          "腿・膝・腹": 10.74426
+        },
+        "arm_exterior": {
+          "mm": 83.48091,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.53582,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.68512,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17071
+      },
+      {
+        "degrees": -38,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 87.40768,
+          "ケージ": 76.62356,
+          "計器盤": 120.78922,
+          "内張り": 125.65016,
+          "腿・膝・腹": 11.02556
+        },
+        "arm_exterior": {
+          "mm": 87.40768,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.51344,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.69276,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17073
+      },
+      {
+        "degrees": -36,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 91.523,
+          "ケージ": 75.96425,
+          "計器盤": 119.22941,
+          "内張り": 123.31021,
+          "腿・膝・腹": 11.3344
+        },
+        "arm_exterior": {
+          "mm": 91.523,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.49248,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.70016,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17075
+      },
+      {
+        "degrees": -34,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 95.71259,
+          "ケージ": 75.39187,
+          "計器盤": 117.82494,
+          "内張り": 121.34785,
+          "腿・膝・腹": 11.67758
+        },
+        "arm_exterior": {
+          "mm": 95.71259,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.47299,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.70737,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.1708
+      },
+      {
+        "degrees": -32,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 100.06416,
+          "ケージ": 74.89099,
+          "計器盤": 116.51618,
+          "内張り": 119.76216,
+          "腿・膝・腹": 12.06014
+        },
+        "arm_exterior": {
+          "mm": 100.06416,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.45504,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.71444,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.601,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17074
+      },
+      {
+        "degrees": -30,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 104.58676,
+          "ケージ": 74.44822,
+          "計器盤": 115.33255,
+          "内張り": 118.54946,
+          "腿・膝・腹": 12.48628
+        },
+        "arm_exterior": {
+          "mm": 104.58676,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.43875,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.72146,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.618,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17076
+      },
+      {
+        "degrees": -28,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 109.27483,
+          "ケージ": 74.05217,
+          "計器盤": 114.36489,
+          "内張り": 117.70412,
+          "腿・膝・腹": 12.95904
+        },
+        "arm_exterior": {
+          "mm": 109.27483,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.42415,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.72847,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17085
+      },
+      {
+        "degrees": -26,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 112.36842,
+          "ケージ": 73.69324,
+          "計器盤": 113.47661,
+          "内張り": 115.86744,
+          "腿・膝・腹": 13.48052
+        },
+        "arm_exterior": {
+          "mm": 114.12329,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.4113,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.73555,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17087
+      },
+      {
+        "degrees": -24,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 113.68635,
+          "ケージ": 73.38448,
+          "計器盤": 112.3798,
+          "内張り": 114.40944,
+          "腿・膝・腹": 14.0519
+        },
+        "arm_exterior": {
+          "mm": 119.13269,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.40022,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.74277,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17065
+      },
+      {
+        "degrees": -22,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 115.66973,
+          "ケージ": 73.1985,
+          "計器盤": 111.48408,
+          "内張り": 113.33751,
+          "腿・膝・腹": 14.67374
+        },
+        "arm_exterior": {
+          "mm": 124.28902,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.39105,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.75021,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.614,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.1709
+      },
+      {
+        "degrees": -20,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 117.50771,
+          "ケージ": 73.08249,
+          "計器盤": 110.80414,
+          "内張り": 112.64596,
+          "腿・膝・腹": 15.34579
+        },
+        "arm_exterior": {
+          "mm": 129.55476,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.38378,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.75797,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17079
+      },
+      {
+        "degrees": -18,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 119.50673,
+          "ケージ": 73.01534,
+          "計器盤": 110.30415,
+          "内張り": 112.32473,
+          "腿・膝・腹": 16.07318
+        },
+        "arm_exterior": {
+          "mm": 134.89941,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.37851,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.76604,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17083
+      },
+      {
+        "degrees": -16,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 121.99362,
+          "ケージ": 73.02757,
+          "計器盤": 110.00246,
+          "内張り": 112.35971,
+          "腿・膝・腹": 16.88945
+        },
+        "arm_exterior": {
+          "mm": 140.37742,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.37531,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.77455,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17075
+      },
+      {
+        "degrees": -14,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 124.91537,
+          "ケージ": 73.19322,
+          "計器盤": 109.86717,
+          "内張り": 112.58553,
+          "腿・膝・腹": 17.74759
+        },
+        "arm_exterior": {
+          "mm": 145.93791,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.37419,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.78352,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17068
+      },
+      {
+        "degrees": -12,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 128.39784,
+          "ケージ": 73.41909,
+          "計器盤": 109.79514,
+          "内張り": 112.04917,
+          "腿・膝・腹": 18.63626
+        },
+        "arm_exterior": {
+          "mm": 151.55974,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.37516,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.79301,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17076
+      },
+      {
+        "degrees": -10,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 132.36372,
+          "ケージ": 73.69683,
+          "計器盤": 109.95795,
+          "内張り": 111.88295,
+          "腿・膝・腹": 19.55313
+        },
+        "arm_exterior": {
+          "mm": 156.09458,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.37827,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.80304,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17077
+      },
+      {
+        "degrees": -8,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 136.681,
+          "ケージ": 74.02192,
+          "計器盤": 110.37026,
+          "内張り": 112.06827,
+          "腿・膝・腹": 20.49578
+        },
+        "arm_exterior": {
+          "mm": 160.28206,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.38355,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.81364,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17077
+      },
+      {
+        "degrees": -6,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 141.38893,
+          "ケージ": 74.39067,
+          "計器盤": 111.03162,
+          "内張り": 112.58199,
+          "腿・膝・腹": 21.46181
+        },
+        "arm_exterior": {
+          "mm": 164.56227,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.39111,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.82482,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17078
+      },
+      {
+        "degrees": -4,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 145.92199,
+          "ケージ": 74.95971,
+          "計器盤": 111.70524,
+          "内張り": 113.3973,
+          "腿・膝・腹": 22.44916
+        },
+        "arm_exterior": {
+          "mm": 168.91387,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.40087,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.83659,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17096
+      },
+      {
+        "degrees": -2,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 150.86865,
+          "ケージ": 75.86874,
+          "計器盤": 111.99273,
+          "内張り": 114.48491,
+          "腿・膝・腹": 23.45582
+        },
+        "arm_exterior": {
+          "mm": 173.35076,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.41281,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.84889,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17085
+      },
+      {
+        "degrees": 0,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 156.18332,
+          "ケージ": 75.52542,
+          "計器盤": 112.54156,
+          "内張り": 115.74638,
+          "腿・膝・腹": 24.47552
+        },
+        "arm_exterior": {
+          "mm": 177.88586,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.42705,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.86175,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17082
+      },
+      {
+        "degrees": 2,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 150.8686,
+          "ケージ": 74.36166,
+          "計器盤": 111.99279,
+          "内張り": 116.24608,
+          "腿・膝・腹": 23.65043
+        },
+        "arm_exterior": {
+          "mm": 173.35438,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.4435,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.87507,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.367,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.1708
+      },
+      {
+        "degrees": 4,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 145.92204,
+          "ケージ": 73.27486,
+          "計器盤": 111.70532,
+          "内張り": 115.48652,
+          "腿・膝・腹": 22.62437
+        },
+        "arm_exterior": {
+          "mm": 168.91629,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.46221,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.88885,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.362,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17071
+      },
+      {
+        "degrees": 6,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 141.38886,
+          "ケージ": 72.07695,
+          "計器盤": 111.03163,
+          "内張り": 115.05918,
+          "腿・膝・腹": 21.63486
+        },
+        "arm_exterior": {
+          "mm": 164.56402,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.48317,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.90298,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.356,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17081
+      },
+      {
+        "degrees": 8,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 136.68088,
+          "ケージ": 70.93844,
+          "計器盤": 110.37023,
+          "内張り": 114.98993,
+          "腿・膝・腹": 20.68489
+        },
+        "arm_exterior": {
+          "mm": 160.28529,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.50631,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.91738,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.351,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17079
+      },
+      {
+        "degrees": 10,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 132.36369,
+          "ケージ": 69.90041,
+          "計器盤": 109.95788,
+          "内張り": 115.30072,
+          "腿・膝・腹": 19.77691
+        },
+        "arm_exterior": {
+          "mm": 156.09738,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.5316,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.93196,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.345,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17085
+      },
+      {
+        "degrees": 12,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 128.39782,
+          "ケージ": 69.10668,
+          "計器盤": 109.79513,
+          "内張り": 116.00841,
+          "腿・膝・腹": 18.91378
+        },
+        "arm_exterior": {
+          "mm": 151.58242,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.55915,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.94664,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.339,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17066
+      },
+      {
+        "degrees": 14,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 124.91539,
+          "ケージ": 68.55171,
+          "計器盤": 109.86711,
+          "内張り": 116.65739,
+          "腿・膝・腹": 18.09808
+        },
+        "arm_exterior": {
+          "mm": 145.95531,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.58877,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.96127,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.334,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.1707
+      },
+      {
+        "degrees": 16,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 121.99357,
+          "ケージ": 68.21025,
+          "計器盤": 110.00256,
+          "内張り": 117.23094,
+          "腿・膝・腹": 17.33187
+        },
+        "arm_exterior": {
+          "mm": 140.39356,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.62047,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.97572,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.328,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17074
+      },
+      {
+        "degrees": 18,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 119.50671,
+          "ケージ": 68.05502,
+          "計器盤": 110.30409,
+          "内張り": 117.90438,
+          "腿・膝・腹": 16.61771
+        },
+        "arm_exterior": {
+          "mm": 134.90985,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.65427,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.98988,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.322,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17092
+      },
+      {
+        "degrees": 20,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 117.50753,
+          "ケージ": 68.04784,
+          "計器盤": 110.80419,
+          "内張り": 118.67334,
+          "腿・膝・腹": 15.95718
+        },
+        "arm_exterior": {
+          "mm": 129.55888,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.69008,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.00359,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17084
+      },
+      {
+        "degrees": 22,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 115.66973,
+          "ケージ": 68.09256,
+          "計器盤": 111.4842,
+          "内張り": 119.74431,
+          "腿・膝・腹": 15.35165
+        },
+        "arm_exterior": {
+          "mm": 124.29406,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.72787,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.01668,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17091
+      },
+      {
+        "degrees": 24,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 113.68631,
+          "ケージ": 68.17293,
+          "計器盤": 112.37985,
+          "内張り": 120.85016,
+          "腿・膝・腹": 14.80235
+        },
+        "arm_exterior": {
+          "mm": 119.14316,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.76752,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.02903,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.363,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.1706
+      },
+      {
+        "degrees": 26,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 112.36843,
+          "ケージ": 68.29061,
+          "計器盤": 113.47677,
+          "内張り": 122.03103,
+          "腿・膝・腹": 14.30967
+        },
+        "arm_exterior": {
+          "mm": 114.13971,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.80909,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.04047,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.346,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17085
+      },
+      {
+        "degrees": 28,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 109.29015,
+          "ケージ": 68.47189,
+          "計器盤": 114.36501,
+          "内張り": 123.26381,
+          "腿・膝・腹": 13.87355
+        },
+        "arm_exterior": {
+          "mm": 109.29015,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.85243,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.05085,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.329,
+          "Harness | shoulder L": 8.595,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17074
+      },
+      {
+        "degrees": 30,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 104.60012,
+          "ケージ": 68.73468,
+          "計器盤": 115.33273,
+          "内張り": 124.85059,
+          "腿・膝・腹": 13.49283
+        },
+        "arm_exterior": {
+          "mm": 104.60012,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.8975,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.06,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.1706
+      },
+      {
+        "degrees": 32,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 100.07603,
+          "ケージ": 69.06865,
+          "計器盤": 116.51616,
+          "内張り": 125.52864,
+          "腿・膝・腹": 13.16617
+        },
+        "arm_exterior": {
+          "mm": 100.07603,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.94428,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.0678,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.612,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17087
+      },
+      {
+        "degrees": 34,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 95.71983,
+          "ケージ": 69.46778,
+          "計器盤": 117.82498,
+          "内張り": 126.02475,
+          "腿・膝・腹": 12.89068
+        },
+        "arm_exterior": {
+          "mm": 95.71983,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 10.99262,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.07408,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.619,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17068
+      },
+      {
+        "degrees": 36,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 91.52439,
+          "ケージ": 69.93132,
+          "計器盤": 119.22947,
+          "内張り": 126.55134,
+          "腿・膝・腹": 12.66293
+        },
+        "arm_exterior": {
+          "mm": 91.52439,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.04259,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.07869,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17085
+      },
+      {
+        "degrees": 38,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 87.4134,
+          "ケージ": 70.46315,
+          "計器盤": 120.78926,
+          "内張り": 127.12125,
+          "腿・膝・腹": 12.47807
+        },
+        "arm_exterior": {
+          "mm": 87.4134,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.09395,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.08154,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17084
+      },
+      {
+        "degrees": 40,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 83.48511,
+          "ケージ": 71.07283,
+          "計器盤": 122.09368,
+          "内張り": 127.75028,
+          "腿・膝・腹": 12.33027
+        },
+        "arm_exterior": {
+          "mm": 83.48511,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.1467,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.08252,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17071
+      },
+      {
+        "degrees": 42,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 79.62312,
+          "ケージ": 71.77504,
+          "計器盤": 122.64494,
+          "内張り": 128.45675,
+          "腿・膝・腹": 12.21242
+        },
+        "arm_exterior": {
+          "mm": 79.62312,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.20079,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.08154,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17089
+      },
+      {
+        "degrees": 44,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 75.92058,
+          "ケージ": 72.58957,
+          "計器盤": 123.36129,
+          "内張り": 129.26156,
+          "腿・膝・腹": 12.11595
+        },
+        "arm_exterior": {
+          "mm": 75.92058,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.25602,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.07851,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.337,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17078
+      },
+      {
+        "degrees": 46,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 72.41996,
+          "ケージ": 73.54154,
+          "計器盤": 124.0252,
+          "内張り": 130.18859,
+          "腿・膝・腹": 12.0311
+        },
+        "arm_exterior": {
+          "mm": 72.41996,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.31237,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.07339,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.337,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17081
+      },
+      {
+        "degrees": 48,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 69.12597,
+          "ケージ": 74.66044,
+          "計器盤": 124.61819,
+          "内張り": 131.26413,
+          "腿・膝・腹": 11.94687
+        },
+        "arm_exterior": {
+          "mm": 69.12597,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.36963,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.06615,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.337,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17091
+      },
+      {
+        "degrees": 50,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 65.99187,
+          "ケージ": 75.97935,
+          "計器盤": 125.31386,
+          "内張り": 132.51651,
+          "腿・膝・腹": 11.85059
+        },
+        "arm_exterior": {
+          "mm": 65.99187,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.42776,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.05681,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.337,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17072
+      },
+      {
+        "degrees": 52,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 62.98916,
+          "ケージ": 77.53464,
+          "計器盤": 126.08026,
+          "内張り": 133.97624,
+          "腿・膝・腹": 11.72893
+        },
+        "arm_exterior": {
+          "mm": 62.98916,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.48649,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.04534,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.338,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17082
+      },
+      {
+        "degrees": 54,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 60.20016,
+          "ケージ": 79.36433,
+          "計器盤": 126.88878,
+          "内張り": 135.67519,
+          "腿・膝・腹": 10.65983
+        },
+        "arm_exterior": {
+          "mm": 60.20016,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.54572,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.03184,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.338,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17083
+      },
+      {
+        "degrees": 56,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 57.62983,
+          "ケージ": 81.50672,
+          "計器盤": 127.71762,
+          "内張り": 137.64584,
+          "腿・膝・腹": 7.89559
+        },
+        "arm_exterior": {
+          "mm": 57.62983,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.60523,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 221.01634,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.338,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17086
+      },
+      {
+        "degrees": 58,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 55.28143,
+          "ケージ": 83.75422,
+          "計器盤": 128.56771,
+          "内張り": 139.92057,
+          "腿・膝・腹": 6.36977
+        },
+        "arm_exterior": {
+          "mm": 55.28143,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.66485,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.99895,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.338,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17066
+      },
+      {
+        "degrees": 60,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 53.15769,
+          "ケージ": 85.97071,
+          "計器盤": 129.45434,
+          "内張り": 142.53079,
+          "腿・膝・腹": 5.1824
+        },
+        "arm_exterior": {
+          "mm": 53.15769,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.72347,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.97977,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.338,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17085
+      },
+      {
+        "degrees": 62,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 50.78092,
+          "ケージ": 88.58879,
+          "計器盤": 130.40397,
+          "内張り": 145.02921,
+          "腿・膝・腹": 4.01884
+        },
+        "arm_exterior": {
+          "mm": 50.78092,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.77621,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.95888,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.338,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17074
+      },
+      {
+        "degrees": 64,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 47.91657,
+          "ケージ": 91.63934,
+          "計器盤": 131.44916,
+          "内張り": 147.86521,
+          "腿・膝・腹": 4.61715
+        },
+        "arm_exterior": {
+          "mm": 47.91657,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.82818,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.93648,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.338,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17078
+      },
+      {
+        "degrees": 66,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 45.3045,
+          "ケージ": 95.14596,
+          "計器盤": 132.00435,
+          "内張り": 151.10403,
+          "腿・膝・腹": 4.71523
+        },
+        "arm_exterior": {
+          "mm": 45.3045,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.87903,
+          "part": "Harness | shoulder L"
+        },
+        "opposite_arms_mm": 220.91266,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.337,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17078
+      },
+      {
+        "degrees": 68,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 42.95018,
+          "ケージ": 99.12363,
+          "計器盤": 132.25508,
+          "内張り": 154.76427,
+          "腿・膝・腹": 3.51596
+        },
+        "arm_exterior": {
+          "mm": 42.95018,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.87166,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 220.88757,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.337,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17088
+      },
+      {
+        "degrees": 70,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 40.85595,
+          "ケージ": 103.57818,
+          "計器盤": 132.49818,
+          "内張り": 158.85893,
+          "腿・膝・腹": 2.66467
+        },
+        "arm_exterior": {
+          "mm": 40.85595,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.83609,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 220.86134,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.337,
+          "Harness | shoulder L": 8.593,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17086
+      },
+      {
+        "degrees": 72,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 38.90677,
+          "ケージ": 108.48515,
+          "計器盤": 132.729,
+          "内張り": 162.78071,
+          "腿・膝・腹": 2.42202
+        },
+        "arm_exterior": {
+          "mm": 38.90677,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.80018,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 220.8341,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.336,
+          "Harness | shoulder L": 8.519,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17081
+      },
+      {
+        "degrees": 74,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 37.17322,
+          "ケージ": 113.82957,
+          "計器盤": 132.93771,
+          "内張り": 166.6455,
+          "腿・膝・腹": 2.50297
+        },
+        "arm_exterior": {
+          "mm": 37.17322,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.76379,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 220.80598,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.336,
+          "Harness | shoulder L": 8.627,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17082
+      },
+      {
+        "degrees": 76,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 35.70359,
+          "ケージ": 119.59717,
+          "計器盤": 133.14403,
+          "内張り": 170.70786,
+          "腿・膝・腹": 2.5681
+        },
+        "arm_exterior": {
+          "mm": 35.70359,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.72707,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 220.77706,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.336,
+          "Harness | shoulder L": 8.604,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17082
+      },
+      {
+        "degrees": 78,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 34.16118,
+          "ケージ": 125.76792,
+          "計器盤": 133.31936,
+          "内張り": 175.08451,
+          "腿・膝・腹": 3.86221
+        },
+        "arm_exterior": {
+          "mm": 34.16118,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.69006,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 220.74745,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.333,
+          "Harness | shoulder L": 8.736,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17083
+      },
+      {
+        "degrees": 80,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 32.80865,
+          "ケージ": 132.31729,
+          "計器盤": 133.34769,
+          "内張り": 179.75708,
+          "腿・膝・腹": 3.70759
+        },
+        "arm_exterior": {
+          "mm": 32.80865,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.65278,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 220.71719,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.851,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17084
+      },
+      {
+        "degrees": 82,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 31.72553,
+          "ケージ": 139.22394,
+          "計器盤": 133.37276,
+          "内張り": 184.70316,
+          "腿・膝・腹": 4.01079
+        },
+        "arm_exterior": {
+          "mm": 31.72553,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.61542,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 220.6863,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 8.925,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17086
+      },
+      {
+        "degrees": 84,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 30.84069,
+          "ケージ": 145.55039,
+          "計器盤": 133.38135,
+          "内張り": 189.8969,
+          "腿・膝・腹": 2.75798
+        },
+        "arm_exterior": {
+          "mm": 30.84069,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 11.5779,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 220.65485,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 9.112,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17073
+      },
+      {
+        "degrees": 86,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 30.1263,
+          "ケージ": 148.32799,
+          "計器盤": 133.39334,
+          "内張り": 195.31,
+          "腿・膝・腹": 2.29739
+        },
+        "arm_exterior": {
+          "mm": 30.1263,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 8.98459,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 220.62285,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 9.234,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17083
+      },
+      {
+        "degrees": 88,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 29.67805,
+          "ケージ": 151.26431,
+          "計器盤": 133.3894,
+          "内張り": 200.90967,
+          "腿・膝・腹": 1.6982
+        },
+        "arm_exterior": {
+          "mm": 29.67805,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 5.73654,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 218.4342,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 9.351,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17071
+      },
+      {
+        "degrees": 90,
+        "reachable": true,
+        "arm_gaps_mm": {
+          "風防": 29.47431,
+          "ケージ": 154.57122,
+          "計器盤": 133.38837,
+          "内張り": 204.89347,
+          "腿・膝・腹": 0.95342
+        },
+        "arm_exterior": {
+          "mm": 29.47431,
+          "part": "Formed windscreen"
+        },
+        "arm_cockpit": {
+          "mm": 2.48769,
+          "part": "Harness | shoulder R"
+        },
+        "opposite_arms_mm": 213.76321,
+        "opposite_arm_crossings": 0,
+        "arm_exterior_contacts": [],
+        "body_fixed_cockpit_contacts": [],
+        "harness_maximum_upper_mm": {
+          "Harness | thumb release": 7.845,
+          "Harness | shoulder R": 8.32,
+          "Harness | shoulder L": 9.422,
+          "Harness | shoulder adjusters": 7.178,
+          "Harness | rotary buckle": 9.049,
+          "Harness | latch tongues": 6.345,
+          "Harness | lap R": 5.789,
+          "Harness | lap L": 5.789,
+          "Harness | lap adjusters": 6.874
+        },
+        "wheel_crossings": [],
+        "wheel_gloves_mm": 0.17081
+      }
+    ],
+    "continuous_core_lower_bound_mm": 33.6159,
+    "continuous_fixed_cockpit_lower_bound_mm": 83.6679,
+    "grip_unreachable_deg": [
+      [
+        -252.961,
+        -107.039
+      ],
+      [
+        107.039,
+        252.961
+      ]
+    ],
+    "unreachable_by_hand_deg": {
+      "両手": [
+        [
+          -252.961,
+          -107.039
+        ],
+        [
+          107.039,
+          252.961
+        ]
+      ],
+      "L": [
+        [
+          -232.346,
+          -107.039
+        ],
+        [
+          127.654,
+          252.961
+        ]
+      ],
+      "R": [
+        [
+          -252.961,
+          -127.654
+        ],
+        [
+          107.039,
+          232.346
+        ]
+      ]
+    }
+  },
+  "bone_heads_world": {
+    "DRIVER:DRIVER": [
+      0.0,
+      0.17,
+      -0.2665
+    ],
+    "DRIVER:RIG_Center": [
+      0.0,
+      0.205,
+      0.4555
+    ],
+    "DRIVER:RIG_Hips": [
+      0.0,
+      0.17,
+      0.5755
+    ],
+    "DRIVER:RIG_Cest": [
+      0.0,
+      0.0635,
+      0.7599633
+    ],
+    "DRIVER:RIG_Nek": [
+      0.0,
+      -0.11,
+      1.060474
+    ],
+    "DRIVER:RIG_Head": [
+      0.0,
+      -0.1693529,
+      1.0890056
+    ],
+    "DRIVER:RIG_Clave_L": [
+      -0.032,
+      -0.0875001,
+      1.021503
+    ],
+    "DRIVER:RIG_Arm_L": [
+      -0.176,
+      -0.0815001,
+      1.0111107
+    ],
+    "DRIVER:RIG_ForeArm_L": [
+      -0.2428538,
+      0.1421662,
+      0.874005
+    ],
+    "DRIVER:RIG_ForeArm_END_L": [
+      -0.2199188,
+      0.3176681,
+      0.9737312
+    ],
+    "DRIVER:RIG_HAND_L": [
+      -0.2187116,
+      0.326905,
+      0.9789799
+    ],
+    "DRIVER:HAND_L_Thumb1": [
+      -0.1996079,
+      0.3520337,
+      1.0020797
+    ],
+    "DRIVER:HAND_L_Thumb2": [
+      -0.1766865,
+      0.3440291,
+      1.0286604
+    ],
+    "DRIVER:HAND_L_Thumb3": [
+      -0.1540758,
+      0.3515252,
+      1.0362475
+    ],
+    "DRIVER:HAND_Index1": [
+      -0.1860726,
+      0.399694,
+      1.0008367
+    ],
+    "DRIVER:HAND_Index2": [
+      -0.1557834,
+      0.4151295,
+      1.0002798
+    ],
+    "DRIVER:HAND_Index3": [
+      -0.132544,
+      0.4099839,
+      0.997206
+    ],
+    "DRIVER:HAND_Middle1": [
+      -0.1844456,
+      0.4018854,
+      0.982107
+    ],
+    "DRIVER:HAND_Middle2": [
+      -0.1514817,
+      0.4163324,
+      0.9812907
+    ],
+    "DRIVER:HAND_Middle3": [
+      -0.1265986,
+      0.4088827,
+      0.9824452
+    ],
+    "DRIVER:HAND_Ring1": [
+      -0.1856658,
+      0.3976626,
+      0.9633806
+    ],
+    "DRIVER:HAND_Ring2": [
+      -0.1555981,
+      0.4135192,
+      0.9626722
+    ],
+    "DRIVER:HAND_Ring3": [
+      -0.1325352,
+      0.4069323,
+      0.9635193
+    ],
+    "DRIVER:HAND_Pinkie1": [
+      -0.188513,
+      0.3898753,
+      0.9459378
+    ],
+    "DRIVER:HAND_Pinkie2": [
+      -0.1752371,
+      0.408124,
+      0.9311142
+    ],
+    "DRIVER:HAND_Pinkie3": [
+      -0.1569699,
+      0.410071,
+      0.9232072
+    ],
+    "DRIVER:RIG_Shoulder_L": [
+      -0.176,
+      -0.0815001,
+      1.0111107
+    ],
+    "DRIVER:RIG_Clave_R": [
+      0.032,
+      -0.0875001,
+      1.021503
+    ],
+    "DRIVER:RIG_Arm_R": [
+      0.176,
+      -0.0815001,
+      1.0111107
+    ],
+    "DRIVER:RIG_ForeArm_R": [
+      0.2428538,
+      0.1421661,
+      0.8740048
+    ],
+    "DRIVER:RIG_ForeArm_END_R": [
+      0.2199188,
+      0.3176681,
+      0.9737309
+    ],
+    "DRIVER:RIG_HAND_R": [
+      0.2187117,
+      0.326905,
+      0.9789797
+    ],
+    "DRIVER:HAND_R_Thumb1": [
+      0.199608,
+      0.3520337,
+      1.0020795
+    ],
+    "DRIVER:HAND_R_Thumb2": [
+      0.1766866,
+      0.3440291,
+      1.0286602
+    ],
+    "DRIVER:HAND_R_Thumb3": [
+      0.1540758,
+      0.3515252,
+      1.0362473
+    ],
+    "DRIVER:HAND_Index4": [
+      0.1860727,
+      0.399694,
+      1.0008365
+    ],
+    "DRIVER:HAND_Index5": [
+      0.1557835,
+      0.4151296,
+      1.0002795
+    ],
+    "DRIVER:HAND_Index6": [
+      0.132544,
+      0.409984,
+      0.9972057
+    ],
+    "DRIVER:HAND_Middle4": [
+      0.1844457,
+      0.4018854,
+      0.9821068
+    ],
+    "DRIVER:HAND_Middle5": [
+      0.1514818,
+      0.4163324,
+      0.9812905
+    ],
+    "DRIVER:HAND_Middle6": [
+      0.1265987,
+      0.4088827,
+      0.982445
+    ],
+    "DRIVER:HAND_Ring4": [
+      0.1856659,
+      0.3976626,
+      0.9633803
+    ],
+    "DRIVER:HAND_Ring5": [
+      0.1555982,
+      0.4135192,
+      0.962672
+    ],
+    "DRIVER:HAND_Ring6": [
+      0.1325353,
+      0.4069323,
+      0.9635191
+    ],
+    "DRIVER:HAND_Pinkie4": [
+      0.1885131,
+      0.3898754,
+      0.9459375
+    ],
+    "DRIVER:HAND_Pinkie5": [
+      0.1752372,
+      0.408124,
+      0.931114
+    ],
+    "DRIVER:HAND_Pinkie6": [
+      0.15697,
+      0.410071,
+      0.9232069
+    ],
+    "DRIVER:RIG_Shoulder_R": [
+      0.176,
+      -0.0815001,
+      1.0111107
+    ],
+    "DRIVER:RIG_Leg_L": [
+      -0.088,
+      0.17,
+      0.5755
+    ],
+    "DRIVER:RIG_Shin_L": [
+      -0.067423,
+      0.5224549,
+      0.7730762
+    ],
+    "DRIVER:RIG_Hill_L": [
+      -0.0489267,
+      0.8392692,
+      0.6527278
+    ],
+    "DRIVER:RIG_Foot_L": [
+      -0.0885593,
+      0.9689017,
+      0.6023127
+    ],
+    "DRIVER:RIG_Leg_R": [
+      0.088,
+      0.17,
+      0.5755
+    ],
+    "DRIVER:RIG_Shin_R": [
+      0.0709206,
+      0.5202543,
+      0.7772778
+    ],
+    "DRIVER:RIG_Hill_R": [
+      0.0553949,
+      0.8386442,
+      0.6607279
+    ],
+    "DRIVER:RIG_Foot_R": [
+      0.0893353,
+      0.9698821,
+      0.6103128
+    ]
+  },
+  "markers": {
+    "DRIVER_HIP": [
+      0.0,
+      0.205,
+      0.4555
+    ],
+    "DRIVER_EYE": [
+      0.0,
+      -0.039407,
+      1.2180845
+    ],
+    "SEAT_H_POINT": [
+      0.0,
+      0.0262964,
+      0.5599056
+    ],
+    "STEER_HR": [
+      0.0,
+      0.3851,
+      0.9744
+    ],
+    "ARROW_RPM": [
+      0.0,
+      0.5526307,
+      1.0313751
+    ],
+    "ARROW_OIL": [
+      -0.11,
+      0.5497633,
+      1.0207553
+    ],
+    "ARROW_TEMP": [
+      0.11,
+      0.5497633,
+      1.0207553
+    ],
+    "ARROW_FUEL": [
+      0.307,
+      0.5536733,
+      1.0352367
+    ]
+  },
+  "pedal_centres": {
+    "Clutch": [
+      -0.0869981,
+      0.9637948,
+      0.5721044
+    ],
+    "Brake": [
+      0.0,
+      0.974,
+      0.557
+    ],
+    "Throttle": [
+      0.0879984,
+      0.9647121,
+      0.5801045
+    ]
+  },
+  "wheel": {
+    "hub": [
+      0.0,
+      0.3851,
+      0.9744
+    ],
+    "axis": [
+      0.0,
+      0.9969174,
+      -0.078459
+    ],
+    "sections": {
+      "L": {
+        "world": [
+          -0.1617,
+          0.3851,
+          0.9744
+        ],
+        "radial_width_mm": 27.0,
+        "axial_width_mm": 30.4178
+      },
+      "R": {
+        "world": [
+          0.1617,
+          0.3851,
+          0.9744
+        ],
+        "radial_width_mm": 27.0,
+        "axial_width_mm": 30.4178
+      }
+    }
+  },
+  "toe_box_sides": {
+    "L": {
+      "outside_mm": 0.0
+    },
+    "R": {
+      "outside_mm": 0.0
+    }
+  },
+  "materials": 27,
+  "packed_images": [
+    "interior_brushing_relief",
+    "interior_dial_print.png",
+    "interior_pebble_relief",
+    "interior_selvedge_relief",
+    "interior_woven_relief"
+  ],
+  "winding_closed_open": [
+    1601,
+    0
+  ],
+  "sight_lines": "目の真上の屋根 `Canopy crown` の下面まで 177.46 mm。途中の取付部も含めると最初に当たる外装は `Intake moulding` で、目から鉛直に 162.97 mm、地上高は 1.3811 m。\n\n- 水平正面　風防を通り、遮蔽なし\n- 5 m前方の路面（Z=0）　遮蔽面 `Rpm shallow domed crystal`\n- 10 m前方の路面（Z=0）　風防を通り、遮蔽なし\n- 20 m前方の路面（Z=0）　風防を通り、遮蔽なし",
+  "eye_visibility": {
+    "Oil": {
+      "visible": 194,
+      "tested": 197
+    },
+    "Rpm": {
+      "visible": 195,
+      "tested": 197
+    },
+    "Temp": {
+      "visible": 194,
+      "tested": 197
+    },
+    "Fuel": {
+      "visible": 197,
+      "tested": 197
+    },
+    "toggle_1": {
+      "visible": 82,
+      "tested": 92
+    },
+    "toggle_2": {
+      "visible": 82,
+      "tested": 92
+    },
+    "toggle_3": {
+      "visible": 82,
+      "tested": 92
+    },
+    "toggle_4": {
+      "visible": 82,
+      "tested": 92
+    },
+    "toggle_5": {
+      "visible": 82,
+      "tested": 92
+    },
+    "isolator": {
+      "visible": 18,
+      "tested": 20
+    },
+    "lower_rim": {
+      "visible": 1344,
+      "tested": 1344
+    },
+    "lower_spoke": {
+      "visible": 674,
+      "tested": 674
+    },
+    "shift_knob": {
+      "visible": 586,
+      "tested": 1220
+    },
+    "buckle": {
+      "visible": 39,
+      "tested": 440
+    }
+  },
+  "eye_forward_to_visor_mm": 68.625,
+  "swept_wheel_exterior_sphere_mm": {
+    "radius": 175.2,
+    "nearest_part": "Formed windscreen",
+    "clearance_lower_bound": 63.726
+  },
+  "h_to_pedals_m": {
+    "Clutch": 0.94161,
+    "Brake": 0.94771,
+    "Throttle": 0.94275
+  },
+  "shoulder_to_hub_m": 0.50004,
+  "contacts": []
+}

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エンペラー MOD 設計書</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5f5d57;--line:#dedad2;--card:#ffffff;--accent:#c8361b;--accent2:#e98a12;--note:#fff4dc;--note-line:#e9b949;--code:#f1efe9;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#17171a;--fg:#ecebe6;--muted:#a3a19a;--line:#34343a;--card:#202024;--accent:#ff6a4a;--accent2:#ffae42;--note:#2c2616;--note-line:#8a6d1f;--code:#2a2a2f;}}
+:root[data-theme="dark"]{--bg:#17171a;--fg:#ecebe6;--muted:#a3a19a;--line:#34343a;--card:#202024;--accent:#ff6a4a;--accent2:#ffae42;--note:#2c2616;--note-line:#8a6d1f;--code:#2a2a2f;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.75;font-size:15px}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+header{border-bottom:4px solid var(--accent);padding-bottom:14px;margin-bottom:24px}
+h1{font-size:1.65rem;margin:0 0 6px;line-height:1.35}
+.meta{color:var(--muted);font-size:.9rem}
+.stripe{height:6px;background:linear-gradient(90deg,var(--accent) 0 33%,var(--accent2) 33% 66%,#f2c318 66%);border-radius:3px;margin:10px 0 0;max-width:220px}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin-bottom:28px}
+nav ol{margin:0;padding-left:1.3em;columns:2;column-gap:28px}
+nav a{color:var(--fg)}
+h2{font-size:1.25rem;margin:44px 0 12px;padding-left:10px;border-left:5px solid var(--accent)}
+h3{font-size:1.05rem;margin:26px 0 8px}
+a{color:var(--accent)}
+.tbl{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--code);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.86em;word-break:break-all}
+.note{background:var(--note);border-left:4px solid var(--note-line);padding:10px 14px;border-radius:6px;margin:12px 0}
+.who{display:inline-block;font-size:.75rem;padding:0 7px;border-radius:9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.who.u{border-color:var(--accent);color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:12px 0}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.gallery img{width:100%;display:block}
+.gallery figcaption{font-size:.8rem;padding:4px 8px;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flow div{flex:1 1 170px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+.flow b{color:var(--accent);display:block}
+ul{padding-left:1.3em}
+li{margin:3px 0}
+.tbl code{word-break:normal;white-space:nowrap}
+@media (max-width:640px){nav ol{columns:1}h1{font-size:1.35rem}.tbl table{min-width:620px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>ダッシュ１号エンペラー（実車バギー）<br>Assetto Corsa MOD 設計書</h1>
+<div class="meta">2026-11-29 ／ 正本は <a href="2026-11-29-dash-emperor-design.md">md 版</a>（この HTML は読むための版）／ 調査メモ <a href="../../research/suspension_animation.md">suspension_animation.md</a></div>
+<div class="stripe"></div>
+</header>
+
+<nav><ol>
+<li><a href="#s1">ゴールと前提</a></li>
+<li><a href="#s2">成果物と作業の流れ</a></li>
+<li><a href="#s3">分担と受け渡しの決まり</a></li>
+<li><a href="#s4">外装</a></li>
+<li><a href="#s5">足まわり</a></li>
+<li><a href="#s6">運転席</a></li>
+<li><a href="#s7">物理</a></li>
+<li><a href="#s8">完了の判定</a></li>
+<li><a href="#s9">差として残るもの</a></li>
+<li><a href="#s10">追加案・作る人に任せること</a></li>
+</ol></nav>
+
+<h2 id="s1">1. ゴールと前提</h2>
+<p>ミニ四駆「ダッシュ１号エンペラー」が<b>実車のバギーだったら</b>という姿を、AC で運転できる車 MOD にする。見た目は完成イメージ 5 枚に合わせ、サスペンションまで実車として成り立つ作りにする（ユーザー「ミニ四駆のままのモデルだとおもちゃ感がハンパない」「サスペンションとかも含めて実車だったらどうなのか」）。</p>
+
+<div class="gallery">
+<figure><img src="../../../refs/concept/front34_left.png" alt="左斜め前"><figcaption>front34_left.png 左斜め前</figcaption></figure>
+<figure><img src="../../../refs/concept/side_left.png" alt="左側面"><figcaption>side_left.png 左側面（形の基準）</figcaption></figure>
+<figure><img src="../../../refs/concept/front.png" alt="正面"><figcaption>front.png 正面</figcaption></figure>
+<figure><img src="../../../refs/concept/rear.png" alt="後面"><figcaption>rear.png 後面</figcaption></figure>
+<figure><img src="../../../refs/concept/cockpit.png" alt="運転席"><figcaption>cockpit.png 運転席</figcaption></figure>
+</div>
+
+<div class="tbl"><table>
+<tr><th>項目</th><th>決定</th><th>決めた人</th></tr>
+<tr><td>完成イメージ</td><td>上の 5 枚（<code>refs/concept/</code>）。以前の astra の案 A/B は使わない</td><td><span class="who u">ユーザー</span></td></tr>
+<tr><td>寸法</td><td><b>全長 3,640 × 全幅 2,015 × 全高 1,820 mm、ホイールベース 2,275 mm</b>。最初の指定（2,800 × 1,550 × 1,400、WB 1,750）を車全体で一様に 1.30 倍した（下の「倍率」）</td><td><span class="who u">ユーザー</span></td></tr>
+<tr><td>タイヤ</td><td>画像どおり後ろが大きい（前 約 819・後 約 923 mm。倍率 1 で 630・710）</td><td><span class="who u">ユーザー</span></td></tr>
+<tr><td>試走</td><td>ゲーム PC の試走は承認なしでこちらの判断で走らせ、問題なしと判断できたらユーザーに判断を仰ぐ（当初は 1 本ずつ承認）</td><td><span class="who u">ユーザー</span></td></tr>
+<tr><td>車の性格</td><td>オフロードバギー（画像から）</td><td><span class="who">私</span></td></tr>
+<tr><td>作り方</td><td>Blender で一から作る。書き出し・物理・音の道具は神奈中バス MOD を流用</td><td><span class="who">私</span></td></tr>
+<tr><td>分担</td><td>3D モデル・塗装・UI の絵は astra、それ以外は Claude 側</td><td><span class="who u">ユーザー</span>＋<span class="who">私</span></td></tr>
+<tr><td>駆動</td><td><b>四輪駆動</b>（ミニ四駆にちなむ）。前後の回転差はセンターデフで吸収</td><td><span class="who">私の案</span></td></tr>
+<tr><td>エンジン・変速</td><td>後ろ置きの 1.0 L 3 気筒、クラッチ付きシーケンシャル 6 速</td><td><span class="who">私</span>（目安 YXZ1000R）</td></tr>
+<tr><td>乗員</td><td>1 人乗り・中央ハンドル</td><td>画像</td></tr>
+<tr><td>塗装</td><td>1 種類。ロゴ・キャラクターマーク・車名の文字は入れず「496」「1」と帯だけ</td><td><span class="who">私</span></td></tr>
+<tr><td>用途</td><td>配布できる形にする（2026-11-30 ユーザーの指示「配布を前提とした対応」。それまでは個人利用）</td><td><span class="who">ユーザー</span></td></tr>
+</table></div>
+
+<h3 id="scale">倍率（2026-11-29 ユーザー決定）</h3>
+<div class="note">最初の寸法では身長 1.70 m の運転手が普通に座れなかった（背もたれを約 60° 寝かせ、太腿がハンドルの下に来た）。運転手が普通に座れる大きさから逆算し、ユーザーが<b>背もたれ 30°・車全体を 1.30 倍</b>に決めた（調査と根拠: <a href="../../progress/m3_scale_study.md"><code>docs/progress/m3_scale_study.md</code></a>）。</div>
+<ul>
+<li>原点（前後車軸の中点の真下の地面）まわりの一様な拡大で、形と比率は変えない。運転手は 1.70 m のまま、運転席は人の大きさで作り直す。</li>
+<li>倍率は <code>tools/spec.json</code> の <code>scale</code> の 1 か所に持つ。spec.json の長さは最初の値（倍率 1）のまま残し、<code>tools/spec.py</code> の <code>load()</code> が長さにだけ掛ける。重さ・出力・回転数・空力係数には掛けない。重さと出力は大きくなった車に合わせて決め直した（<a href="#refit">§7「×1.30 の車に合わせた決め直し」</a>）。</li>
+<li>この設計書の寸法は拡大後の値。M1・M2 の経緯として残した数字は「倍率 1」と書いた（その 1.30 倍が今の値）。</li>
+</ul>
+
+<h3>目標・目標外・失敗の条件</h3>
+<ul>
+<li><b>目標</b>: 5 枚と並べて同じ車に見える外観と運転席／<b>むき出しのアーム・ばね・ドライブシャフトが車輪と一緒に動く</b>／軽くて高回転のバギーらしい走り／ログにエラーが無い。</li>
+<li><b>目標外</b>: 本物のオフロード路面、2 人乗り、複数の塗装、ドアの開閉。配布用の作業は 2026-11-30 に範囲へ入れた（§9「配布の準備」）。</li>
+<li><b>失敗</b>: ミニ四駆を拡大しただけの形／車輪だけ動いてアームとばねが止まって見える／画像を切り貼りしたテクスチャ／読めない・止まっても揺れ続ける。</li>
+</ul>
+
+<h2 id="s2">2. 成果物と作業の流れ</h2>
+<p>成果物は <code>build/dash_emperor/</code>（<code>content/cars/</code> にそのまま置けるフォルダ）と zip。完成品はこの Mac で組み上げ、ゲーム PC には試すための写しだけを送る。</p>
+<div class="flow">
+<div><b>M1 箱のバギー</b>Claude 側。寸法どおりの箱＋4 輪＋仮の足まわりの棒でゲーム試走。ハードポイント表を決め、§5 の 5 項目を確かめる</div>
+<div><b>M2 外装</b>astra がモデル → Claude 側が書き出し・照合。寸法、5 枚と同じ視点の照合、アームが動く</div>
+<div><b>M3 運転席</b>astra → Claude 側。cockpit.png と照合、ハンドルと回転計の針が動く</div>
+<div><b>M4 塗装・UI・灯火・音</b>astra（絵）→ Claude 側（設定・音）</div>
+<div><b>M5 最終照合</b>§8 を全部満たし、差を §9 に書き切る</div>
+</div>
+
+<h2 id="s3">3. 分担と受け渡しの決まり</h2>
+<div class="tbl"><table>
+<tr><th>担当</th><th>受け持つもの</th></tr>
+<tr><td>Codex <code>gpt-6.2-astra</code></td><td>D1 外装の .blend（足まわり・エンジン・排気を含む）／D2 運転席の .blend／D3 塗装テクスチャ／D4 UI の絵</td></tr>
+<tr><td>Claude 側</td><td>kn5 書き出し、LOD・当たり判定、物理、CSP、音、UI の json、組み立て、自動検査、画像との照合、ゲーム PC での試走・撮影</td></tr>
+</table></div>
+<ul>
+<li>呼び方: <code>codex exec -m gpt-6.2-astra --dangerously-bypass-approvals-and-sandbox - &lt; design/requests/NN_*.md</code>（許可ルールは追加済み。Blender はサンドボックス内で落ちるので <code>-s workspace-write</code> は使わない）。</li>
+<li>直しは 1 部位 3 回まで → effort を上げて 1 回 → 残ればユーザーに相談。<b>Claude 側が代わりにモデルや絵を作らない。</b></li>
+<li>ユーザーに見せる所: M2 の終わり（外装の照合画像）と M4 の終わり（塗装の照合画像）。</li>
+</ul>
+<h3>受け渡しの決まり（依頼文にそのまま入れる）</h3>
+<ul>
+<li><b>座標</b>: Blender は Z 上・+Y 前・+X 右、単位 m、原点は前後車軸の中点の真下の地面・車幅の中心。<b>左右は必ず車の左右で書く</b>（画像の左右で書かない）。</li>
+<li><b>ノード名</b>: <code>WHEEL_LF</code>…、<code>SUSP_LF</code>…、足まわりは §5、<code>STEER_HR</code>、<code>COCKPIT_HR</code>、<code>ARROW_RPM</code> ほか、灯火 <code>LIGHT_HEAD_L/R</code>・<code>LIGHT_TAIL_L/R</code>・<code>LIGHT_BRAKE_L/R</code>・<code>LIGHT_REVERSE_L/R</code>。すべて <code>ROOT</code> の下。</li>
+<li><b>マテリアル名</b>: <code>paint</code>・<code>plastic_white</code>・<code>canopy_blue</code>・<code>trim_black</code>・<code>frame_black</code>・<code>metal</code>・<code>chrome</code>・<code>damper_yellow</code>・<code>glass_light</code>・<code>light_emit</code>・<code>tyre</code>・<code>rim</code>・<code>interior_*</code>。</li>
+<li><b>塗装の UV</b>: <code>paint</code> は 1 枚の UV に重ねずに収め、帯・「く」の字・「496」・「1」が途切れない並びに。配置図 PNG も渡す。</li>
+<li>キャノピーは青い透明で内外から見える。三角形 30 万以下、1 メッシュ 6 万頂点以下。画像は参照だけで切り貼りしない。ロゴ・キャラクターマーク・車名の文字は描かない。</li>
+</ul>
+
+<h2 id="s4">4. 外装</h2>
+<div class="tbl"><table>
+<tr><th>項目</th><th>目標（ユーザー指定の 1.30 倍、±20 mm）。（　）は倍率 1 の最初の値</th><th>出典</th></tr>
+<tr><td>全長（前後バンパー込み）</td><td>3,640 mm（2,800）</td><td>ユーザー</td></tr>
+<tr><td>全幅（後輪の外側から外側）</td><td>2,015 mm（1,550）</td><td>ユーザー</td></tr>
+<tr><td>全高（翼端板の上端まで）</td><td>1,820 mm（1,400）</td><td>ユーザー</td></tr>
+<tr><td>ホイールベース</td><td>2,275 mm（1,750）</td><td>ユーザー</td></tr>
+<tr><td>タイヤ外径</td><td>前 約 819・後 約 923 mm（630・710）</td><td>side_left.png から推定（ユーザー決定「画像どおり後ろを大きく」）。後ろの車軸の高さは M1 でタイヤ半径の差から高いと決めた（今 0.052 m、倍率 1 で 0.040 m。画像の測定は倍率 1 で 0.053 m。ユーザーの外径を優先）</td></tr>
+<tr><td>トレッド・地上高・ホイール・タイヤ幅</td><td>トレッド前後 1.664 m（1.28、仮定）、地上高 約 0.286 m（0.22）、18.2 インチ（14。倍率どおりで規格の大きさに丸めていない）、タイヤ幅 前 0.26 m（0.20、仮定）・後 0.351 m（0.27）</td><td>M1 で Claude 側が画像から測った（<code>docs/research/measurements.md</code>）。前のトレッドと前輪の幅は M2 の照合で直す（前輪の幅は切れ角の制約で広げない。§5）</td></tr>
+</table></div>
+<p class="note">比なので倍率で変わらない: side_left.png の車軸間 ÷ 全長は 0.626、ユーザーの値は 1,750 ÷ 2,800 = 0.625。全高も倍率 1 で約 1,430 mm に当たり、画像とほぼ合う。</p>
+
+<h3>形の要点（左右は車の左右）</h3>
+<ul>
+<li>白いボディと細く突き出したノーズ、赤・橙・黄の縦帯と黒い「496」</li>
+<li>青い透明のキャノピー（黒い枠とボルト）、上に白いエアスクープ（金網の口）</li>
+<li>ノーズの付け根の左右にステーで立つ丸いライト 2 つ</li>
+<li>側面の赤・橙・黄の大きな「く」の字と、後ろ下の黒いスリット 3 本</li>
+<li>大きな白いウイング（上面に赤・橙・赤の帯）。<b>車の左の翼端板の外側に斜めの帯と黒い「1」</b></li>
+<li>前後のパイプバンパーと穴あきスキッドプレート（前 3 穴・後 4 穴）</li>
+<li>前後むき出しの上下 A アーム、黄色いキャップのコイルオーバー、ドライブシャフト</li>
+<li>後ろにむき出しのエンジン、<b>車の左に出るマフラー</b>、赤い尾灯 2 つ、パイプフレーム</li>
+<li>ブロックの大きいオフロードタイヤと白い穴あきのスチールホイール</li>
+</ul>
+<h3>画像に写っていない所（推定し、一覧にする）</h3>
+<p>右側面（左右対称、マフラーは左だけ）、右の翼端板の外側（左と鏡写しの帯と「1」。私の判断）、真上・底面、エンジンの前半分と吸気の取り回し。</p>
+<h3>画像どうしの食い違い</h3>
+<p>優先順は「寸法はユーザーの値、形は side_left → front → rear → front34_left」。front34_left では排気が車の右に見えるが、side_left と rear では左 → <b>左</b>を取る。</p>
+<h3>確かめ方</h3>
+<ol>
+<li>5 枚それぞれにカメラを合わせ（対応点 6 点以上、ずれを画素で記録）、同じ視点で描いて並べた画像と輪郭の重ね画像を作る。</li>
+<li>寸法はメッシュから実測して ±20 mm。</li>
+<li>形の違いを全部直してからユーザーに見せる。</li>
+</ol>
+
+<h2 id="s5">5. 足まわり（むき出しのアーム・ばね・ドライブシャフト）</h2>
+<p>前後ともダブルウィッシュボーン＋コイルオーバー。ストロークは前 364・後 390 mm（倍率 1 で 280・300。仮定。YXZ1000R の 412／432 mm を最初の大きさに合わせて縮めた値に倍率を掛けた）。</p>
+<div class="note"><b>動かす仕組み</b>: AC 本体の <code>DIR_</code> 方式（CSP 不要）。ダミー <code>X</code> がダミー <code>DIR_X</code> の位置へ毎フレーム軸を向ける。ばねの伸び縮みだけは CSP の <code>[ANIMATION_...]</code>（<code>INPUT = SUSP_TRAVEL</code>）か Lua で行う。CSP が無いとばねは長さ固定。<code>USE_ANIMATED_SUSPENSIONS=0</code>、<code>[GRAPHICS_OFFSETS]</code> は 0。</div>
+<p><b>物理の取付点（<code>WBCAR_*</code>・<code>WBTYRE_*</code>）とモデルの関節位置を同じ値にする。</b>ハードポイント表は Claude 側が M1 で決め、物理と astra の両方が従う。メッシュは必ずダミーの子にし、<code>SUSP_</code>・<code>WHEEL_</code> は最上位に置く。</p>
+<div class="tbl"><table>
+<tr><th>ノード</th><th>親</th><th>原点</th><th>向ける先（DIR_）</th><th>子メッシュ</th></tr>
+<tr><td><code>WHEEL_LF</code></td><td>最上位</td><td>ホイール中心</td><td>—</td><td>タイヤ・ホイール</td></tr>
+<tr><td><code>SUSP_LF</code></td><td>最上位</td><td>ホイール中心</td><td>—</td><td>アップライト・ハブ・ブレーキ、各 DIR_</td></tr>
+<tr><td><code>ARM_UP_LF</code></td><td>車体</td><td>車体側の 2 取付点の中点</td><td><code>DIR_ARM_UP_LF</code>（SUSP_LF の子、上の球関節）</td><td>上アーム</td></tr>
+<tr><td><code>ARM_LO_LF</code></td><td>車体</td><td>同上（下側）</td><td><code>DIR_ARM_LO_LF</code>（SUSP_LF の子、下の球関節）</td><td>下アーム</td></tr>
+<tr><td><code>TIEROD_LF</code>（前）</td><td>SUSP_LF</td><td>外側のタイロッドエンド</td><td><code>DIR_TIEROD_LF</code>（車体側のラック端）</td><td>タイロッド</td></tr>
+<tr><td><code>DAMPER_TOP_LF</code></td><td>車体</td><td>上の取付アイ</td><td><code>DIR_DAMPER_TOP_LF</code>（下の取付アイ、<b>ARM_LO_LF の子、4 輪とも</b>）</td><td>シリンダー・黄色いキャップ・上のばね受け</td></tr>
+<tr><td><code>DAMPER_ROD_LF</code></td><td>ARM_LO_LF（4 輪とも）</td><td>下の取付アイ</td><td><code>DIR_DAMPER_ROD_LF</code>（上の取付アイ）</td><td>ロッド・下のばね受け</td></tr>
+<tr><td><code>SPRING_LF</code></td><td>DAMPER_TOP_LF</td><td>上のばね受け</td><td>—</td><td>コイルばね（CSP で縮める）</td></tr>
+<tr><td><code>SHAFT_LF</code></td><td>車体</td><td>デフ側の等速ジョイント中心</td><td><code>DIR_SHAFT_LF</code>（SUSP_LF の子、外側の等速ジョイント）</td><td>ドライブシャフト（自転なし）</td></tr>
+</table></div>
+<h3>M1 の試走で確定したこと（2026-11-29、記録 <code>docs/progress/m1_report.md</code>）</h3>
+<ul>
+<li><b>AC はダミーの kn5 ローカル +X を DIR_ へ向ける</b>（左右とも）。Blender では棒を <b>−X 側</b>（変換で kn5 の +X になる）に伸ばして作る。</li>
+<li><b>ダンパーは 4 輪とも「連鎖」</b>: <code>DIR_DAMPER_TOP_&lt;w&gt;</code> と <code>DAMPER_ROD_&lt;w&gt;</code> を <code>ARM_LO_&lt;w&gt;</code> の子に置く（SUSP_ の子にすると下端が腕から外れ、操舵で振れた）。</li>
+<li>ばねは CSP の <code>[ANIMATION_n]</code>（<code>SUSP_TRAVEL</code>）で縮む。<code>suspensionTravel</code> は正が縮み・0 は静止ではない。下端の合わせ（LUT の基準）は M2 で直した（依頼 01b）: <code>SPRING_&lt;w&gt;</code> の原点は上のばね受けで、コイルは受けから受けまで。受けは上の取付アイの 0.0936 m 下・下の取付アイの 0.0416 m 上で（倍率 1 の外装 01b で 0.072・0.032）、CSP は受けから受けまでの長さを縮める。</li>
+<li>ドライブシャフトは DIR_ で付いて動く（前後とも）。</li>
+<li><b>前輪の切れ角は外側の輪 22°・内側の輪 23.9°</b>（外側の前輪の回転半径 約 6.1 m。倍率 1 では 4.7 m）。ハンドルいっぱいでリムが前のダンパーに当たらない角度（<code>physics.steer_lock</code>、すき間 0.026 m 以上 = 倍率 1 の 0.02 m の 1.30 倍。一様な拡大なので角度は変わらない）。（以下この項は倍率 1 の値。M1 の表では、前輪のタイヤ幅 0.22 m で 19°、ダンパーまわりの半径 0.050 m で 21° に減った。M2 の表の現在の値は、ダンパーが許す最大が 27°（タイヤ幅 0.20 m・半径 0.049 m）で、タイヤ幅 0.22 m にすると 24°、半径 0.050 m にすると 26°。切れ角は 22° で頭打ちのままなので、どちらも 22° は変わらない。）そのため、依頼文で前輪の内側の面（|X| 0.54、今は 0.702）とダンパーまわりの太さ（半径 0.049 m、今は 0.0637 m）を縛った。</li>
+<li>（M1 の履歴）<b>ダンパーの下の取付は下アームの 50% の所</b>（Task 4 で 70% から変更。70% では切れ角が 10° しか取れなかった）。</li>
+<li><b>現在のダンパーの取付（2026-11-29 M2、ユーザー承認。拡大後の値）: ダンパーを完成イメージに合わせて低く短くした。</b>外装を表どおりに作ると前のダンパーの上の端がヘッドライトの高さまで来たため、3 枚の画像で取付を測り直した（<code>docs/research/measurements.md</code>、倍率 1 の値）。上は |x| 0.3445・車輪中心 +0.286（前）／+0.273（後）・車軸の +0.26（前）／+0.312（後）、下は下アームの 35%（前）／30%（後）で |x| 0.432（前）／0.465（後）・車輪中心 −0.13・車軸の +0.2795（前）／+0.299（後）。倍率 1 では上 |x| 0.265・+0.22／+0.21・+0.20／+0.24、下 |x| 0.332／0.358・−0.10・+0.215／+0.23。M1 は上が車軸の +0.28・下が +0.17 だった（倍率 1。前後の位置も変わった）。取付間の長さは静止で 前 0.425・後 0.421 m（倍率 1 で 0.327・0.324）、てこ比 前 0.34・後 0.29（比なので同じ）。表の全点は <code>design/hardpoints.json</code>（倍率 1 の 4ef1ddc の表のちょうど 1.30 倍、<code>tests/test_scale.py</code>）。前輪はダンパーが許す最大が 27° になったが、切れ角は 22° のまま。</li>
+<li>フルロックでタイヤ・リムがダンパーに刺さらないことは M2 の試走で確かめた。リプレイは M5 の時点でも未確認（§9）。</li>
+</ul>
+<h3>M1 で先に試すこと（astra に頼む前に）</h3>
+<ol>
+<li>ダミーのどの軸（kn5 の +X か −X か）が DIR_ を向くか。左右で符号が変わるか。</li>
+<li>DIR_ で動く腕の子に DIR_ を置いた連鎖（ダンパーの下側）が動くか。だめなら下側を SUSP_LF 側へ。</li>
+<li>CSP の <code>[ANIMATION_...]</code> と <code>SUSP_TRAVEL</code> でばねが縮むか。だめなら Lua。</li>
+<li>四駆の前のドライブシャフトにも DIR_ が効くか。</li>
+<li>リプレイでもアームが崩れないか。</li>
+</ol>
+<p>LOD: アームとばねは LOD A・B に入れ、B にも同じダミーの名前と階層を置く。C・D は溶接か省略（作る人に任せる）。</p>
+
+<h2 id="s6">6. 運転席（cockpit.png）</h2>
+<ul>
+<li>中央の黒いバケットシートと赤い 4 点ベルト（中央の丸いバックル）</li>
+<li>3 本スポークのハンドル（黒い革のリム、銀の穴あきスポーク）</li>
+<li>計器盤: 左から油圧・回転計（0〜10 ×1000 rpm、8 から赤）・水温・燃料。左に赤いキルスイッチとトグル 2 つ、右にトグル 3 つ</li>
+<li>右側の直線ゲートのシフトレバー、ペダル 3 つ、縞板の床、ロールケージ、側面の白い内張り</li>
+<li>回転計の針は必須。油圧・水温・燃料は動かせるものだけ（作る人に任せる）</li>
+<li>運転手は AC 標準の人形が合わなかったので、この車に合わせて作った（白いスーツと白いフルフェイス、1.70 m）。ハンドルの持ち替えはユーザーが承認。合格条件には入れない</li>
+</ul>
+
+<h2 id="s7">7. 物理（すべて仮定・推定）</h2>
+<div class="tbl"><table>
+<tr><th>項目</th><th>値</th><th>根拠</th></tr>
+<tr><td>TOTALMASS</td><td><b>775 kg（車体 700＋運転手 75）</b>。倍率 1 では 595 kg（車体 520）</td><td>市販の大型 UTV（全幅 1.8〜2.0 m 級で 700〜750 kg 前後）を目安（2026-11-29 決め直し）</td></tr>
+<tr><td>重心</td><td>前 40%・後 60%。高さは M1 で決めた 0.45 m（倍率 1）の 1.30 倍で 0.585 m。重さを足しても置き場の割合は同じとみなす</td><td>エンジンが後ろ</td></tr>
+<tr><td>慣性</td><td><code>INERTIA</code> の箱 1.82 × 1.17 × 3.38 m（倍率 1 の 1.40 × 0.90 × 2.60 の 1.30 倍）。AC が箱と TOTALMASS から出すので重さに比例して増える</td><td>仮定</td></tr>
+<tr><td>エンジン</td><td>1.0 L 級の直 3、<b>約 104 kW @8,500、約 130 N·m @6,500</b>、アイドル 1,200、リミッター 9,000 rpm。重さあたりの出力は倍率 1（80 kW / 595 kg）と同じ 134 W/kg</td><td>回転計の赤い域から</td></tr>
+<tr><td>変速機</td><td>シーケンシャル 6 速・クラッチあり。6 速 1.000、FINAL 10.826、1 速 2.244（最高速と 1 速の登坂から）</td><td>ペダル 3 つ・直線ゲート</td></tr>
+<tr><td>駆動</td><td>四輪駆動、前後 40:60 目安。<b>前後の径差（回転差 12.7%）はセンターデフで吸収</b>（直結にしない）。最終減速比は前後で 1 つ。M1 の drag400 で速度の段差なし。差動のロックはダート向け（前 ほぼ開いた差動・中央 弱く PRELOAD 0・後 中くらい。曲がらない指摘で前と後ろを緩めた。<a href="#dirt">ダート向けの決め直し</a>）</td><td>私の案</td></tr>
+<tr><td>タイヤ</td><td>外径 前 0.819・後 0.923 m（倍率 1 で 0.63・0.71）、静止のつぶれ 0.013 m（倍率 1 で 0.010）。<b>ダートのブロックタイヤ 1 種（自作の値、2026-11-30）</b>: 冷えた空気圧 13 psi、摩擦 横 0.93・縦 1.02、力の山の滑り角 前 7.0°・後 11.0°（2026-11-30 に曲がらない指摘で前 11.0 → 7.0°・後 10.2 → 11.0°）、CSP の <code>TYPE_HINT=GRAVEL</code>（<a href="#dirt">ダート向けの決め直し</a>）</td><td>画像から推定・仮定</td></tr>
+<tr><td>サスペンション</td><td>WHEELBASE 2.275、TRACK 1.664（前後とも、仮定。倍率 1 で 1.750・1.28）、前後 DWB。<b>ダート向け（2026-11-30）: ばねの固有振動数 前 1.15・後 1.30 Hz、減衰比 縮み 0.30・伸び 0.50（速い側は縮み 0.5 倍・伸び 0.8 倍）、スタビは 1 g あたり 6.0° とロールの硬さの前の割合 0.36 から逆算（前 2,330・後 3,370 N/m。曲がらない指摘で前の割合 0.48 → 0.36）、バンプストップ 前 81,300・後 105,900 N/m</b>（<a href="#dirt">ダート向けの決め直し</a>。2026-11-29 の値は 1.32 Hz・0.30／0.45）。ダンパーの下の取付は下アームの 35%（前）／30%（後）の所（2026-11-29 M2 に完成イメージに合わせて変更）</td><td>仮定（位置は画像から測定）</td></tr>
+<tr><td>舵角</td><td>前輪 外側の輪 22°・内側の輪 23.9°（外側の前輪の回転半径 約 6.1 m、倍率 1 で 4.7 m）。M2 のダンパーでは 27° まで当たらないが、22° のまま</td><td>M1 で計算（前のダンパーに当たらない角度）</td></tr>
+<tr><td>ブレーキ</td><td>4 輪ディスク、ABS・TC なし（ダートでも付けない）。減速度 1.0 g（MAX_TORQUE 1,634 N·m、ハンドブレーキ 980）。前後の配分 0.58（ダートの 0.80 g で前後が同時にロックする理想。2026-11-29 の値は 0.60）</td><td>仮定</td></tr>
+<tr><td>空気抵抗</td><td>前面面積 3.091 m²（全幅 ×（全高 − 地上高）。倍率 1 で 1.829、K² 倍）、CD 0.8（変えない）、ウイングの下向きの力は小さく（CL_GAIN 0）。迎え角による CD の増え方は自作の形（2026-11-30、<a href="#dirt">ダート向けの決め直し</a>）</td><td>仮定</td></tr>
+<tr><td>最高速度</td><td>約 130 km/h。机上の釣り合いは 6 速 8,727 rpm で約 133.5 km/h、M1 の試走で較正すると約 131 km/h（<a href="#topspeed">最高速の計算</a>）</td><td>YXZ1000R 並み</td></tr>
+</table></div>
+
+<h3 id="refit">×1.30 の車に合わせた決め直し（2026-11-29）</h3>
+<div class="note"><b>2026-11-30 の注記</b>: この節のうち、ばね・減衰・スタビ・バンプストップ・ブレーキの前後の配分・差動・タイヤの係数は、<a href="#dirt">ダート向けの決め直し</a>で置き換えた。重さ・出力・慣性・ばね下・ブレーキの減速度・タイヤの大きさとつぶれは、この節のまま。</div>
+<p>車全体を 1.30 倍（K）にしたので、重さと出力を決め直し、足まわり・ブレーキ・タイヤを「拡大前と同じ性格」になるよう式で追従させた（<code>tools/physics.py</code> の <code>PHYS</code>）。重さに比例する値は、倍率 1・595 kg の設計点の値に重さの比 M = 775 / 595 = 1.3025 を掛ける。筋は「加速度（減速度・重さあたりの出力）が同じで、長さが K 倍」の相似で、時間は √K 倍になる。</p>
+<div class="note"><b>ばねの 2 つの条件は両立しない。</b>線形のばねの静止の沈み込みは g/(2πf)² で、重さによらず振動数だけで決まる。振動数を 1.5 Hz のままにすると沈み込みは 0.110 m のままで、K 倍になったストロークに対する割合が 1/K（縮み側に対して 前 0.79 → 0.61）に下がる。<b>沈み込みの割合を保つほうを取り、振動数を 1.5/√K = 1.32 Hz にした</b>（相似の振動数。1 g あたりのロール角とストロークの使い方も拡大前と同じ）。振動数を保つ案に戻すのは <code>PHYS["spring_freq_hz"]</code> の 1 行。進み方のばね（PROGRESSIVE_SPRING_RATE）なら両方を合わせられるが、AC と CSP での式を確かめられないので採らない。</div>
+<div class="tbl"><table>
+<tr><th>値</th><th>倍率 1・595 kg</th><th>×1.30・775 kg</th><th>決め方</th></tr>
+<tr><td>車体の重さ</td><td>520 kg</td><td>700 kg</td><td>ユーザーの判断（大型 UTV を目安）</td></tr>
+<tr><td>最高出力・最大トルク</td><td>80 kW・100 N·m</td><td>104 kW・130 N·m</td><td>重さあたりを同じに（山・回転数・リミッターは変えない）</td></tr>
+<tr><td>アイドルのトルク・エンジンブレーキ</td><td>60・25 N·m</td><td>78.2・32.6 N·m</td><td>トルクと同じ比（× M）</td></tr>
+<tr><td>エンジン・変速機の慣性</td><td>0.09・0.02</td><td>0.1172・0.0261</td><td>× M（空ぶかしの回転の上がり方が同じ。タイヤから見た相当質量の割合も同じ）</td></tr>
+<tr><td>ばねの固有振動数</td><td>1.5 Hz</td><td>1.32 Hz</td><td>1/√K（沈み込みとストロークの比が同じ）</td></tr>
+<tr><td>静止の沈み込み</td><td>0.110 m</td><td>0.144 m</td><td>振動数から（K 倍）</td></tr>
+<tr><td>ばね定数（車輪の位置）</td><td>前 8,350・後 13,191 N/m</td><td>前 8,363・後 13,215 N/m</td><td>ばね上の重さ × (2πf)²（M/K 倍でほぼ同じ）</td></tr>
+<tr><td>減衰</td><td>減衰比 縮み 0.30・伸び 0.45</td><td>同じ</td><td>減衰比を保つ。係数は 2ζ√(k m) で追従（前 縮み 532 → 607）</td></tr>
+<tr><td>スタビ</td><td>ばね × 0.45</td><td>同じ（前 3,800・後 5,900）</td><td>ロールの硬さ ∝ m K、ロールの力 ∝ m K → 1 g あたりのロール角が同じ</td></tr>
+<tr><td>バンプストップ</td><td>100,000 N/m</td><td>100,200 N/m</td><td>ばねと同じ比（M/K）</td></tr>
+<tr><td>ばね下</td><td>前 25・後 30 kg</td><td>前 32.6・後 39.1 kg</td><td>ばね下と重さの比を保つ（× M）</td></tr>
+<tr><td>ブレーキ・ハンドブレーキ</td><td>963・580 N·m</td><td>1,630・980 N·m</td><td>減速度を同じに（拡大だけの 1,252 から重さの比が掛かった）</td></tr>
+<tr><td>タイヤの静止のつぶれ</td><td>0.010 m</td><td>0.013 m</td><td>半径に対する割合と、タイヤの縦のばねと車輪の位置のばねの比を同じに（K 倍）</td></tr>
+<tr><td>タイヤの縦のばね（RATE）</td><td>前 116,739・後 175,109 N/m</td><td>前 116,965・後 175,448 N/m</td><td>静止荷重 / つぶれ</td></tr>
+<tr><td>輪の回転の慣性</td><td>前 1.0・後 1.6</td><td>前 2.20・後 3.52</td><td>× M K²（回転の相当質量と重さの比が同じ）</td></tr>
+</table></div>
+<p><b>変えずに、重さに追従していることを確かめたもの</b>: タイヤの FZ0（静止荷重）、それに比例する DAMP・PRESSURE_SPRING_GAIN、半径に比例する RELAXATION_LENGTH。摩擦係数 DY0・DX0（1.00・1.05）と荷重の感度 LS_EXPY・LS_EXPX（0.85）は、FZ0 が静止荷重に追従するので据え置きで静止荷重での μ が同じ。前後・横の硬さは AC に直接の値が無く、力の山の滑り角（FRICTION_LIMIT_ANGLE 8.9°）と荷重 × μ で決まるので、据え置きで荷重あたりの硬さが同じ。</p>
+<p><b>迷ったので変えなかったもの</b>（試走で見る）: FLEX（単位が荷重あたりなら重さの比で割るべきだが、AC の式を確かめていない）、FLEX_GAIN・CAMBER_GAIN・DCAMBER・CX_MULT・FALLOFF・XMU、転がり抵抗 ROLLING_RESISTANCE_0/1/SLIP、タイヤの DAMP の比（相似なら M/√K）、タイヤとブレーキの熱、空気圧、クラッチの MAX_TORQUE 250 N·m（最大トルク 130 より大きいまま）、燃料 30 L、差動のロック、変速の時間。</p>
+
+<h3 id="topspeed">最高速の計算</h3>
+<p>130 km/h（36.1 m/s）で要る出力 = 空気 ½ × 1.225 × 0.8 × 3.091 × 36.1³ ≈ 71.3 kW ＋ 転がり 0.015 × 775 × 9.81 × 36.1 ≈ 4.1 kW = <b>75.4 kW</b>。power.lut（駆動損失 0.8 を掛けた値）は 8,500 rpm で 104 × 0.8 = <b>83.2 kW</b> なので届く。6 速で釣り合うのは <b>8,727 rpm・約 133.5 km/h</b>（<code>physics.top_speed</code>）で、リミッター（約 137.6 km/h）の手前。倍率 1・80 kW のままなら約 122 km/h で届かなかった。</p>
+<p><b>机上の式を M1 の試走（drag400、<code>accel_ks_drag_20261129_093201</code>）で較正した</b>: 6 速の 115→131 km/h の加速度はゲーム 0.884 m/s²・机上 0.936 m/s² で、ゲームの抵抗は机上の約 1.03 倍。回転数あたりの速度はゲームが 2.5% 低い（タイヤの実効半径）。M1 は 9,003 rpm・134.6 km/h でリミッターに当たって頭打ちだった。この 2 つで補正すると、新しい車の最高速は <b>約 131 km/h（8,804 rpm）</b>。</p>
+<div class="note"><b>最高速 130 km/h と CD 0.8 はどちらも変えない。</b>較正後も 130 km/h に届き、§8 の 5 の幅 120〜140 km/h に入る。CD 0.8 は箱形のバギーの値で、最高速の余裕のために下げる理由が無い。ただし余裕は約 1%（拡大前は 64 kW に対して 45 kW で、リミッターまで回った）なので、ゲームの drag400 で 130 km/h に届くかを確かめる。届かなければ、目標の最高速を下げる（FINAL を上げて加速を取る）か、出力の仮定を上げるかをユーザーに諮る。</div>
+
+<h3 id="dirt">ダート向けの決め直し（2026-11-30）</h3>
+<p>ユーザーの指示「配布を前提とした対応」「ダートを走ることを前提とした設定」で、タイヤを自作の値に作り直し、足まわり・差動・ブレーキをダート向けに決め直した。値と式は <code>tools/tyres.py</code>（タイヤ）と <code>tools/physics.py</code> の <code>PHYS</code>・<code>DIFF</code>（足まわりなど）。ゲームではまだ確かめていない（計画は §8 の「ダートの試走の計画」）。</p>
+<p><b>路面の扱い</b>（AC と CSP の文書で調べた範囲）:</p>
+<ul>
+<li>路面ごとの摩擦はコースの <code>surfaces.ini</code>（FRICTION・DAMPING・DIRT_ADDITIVE）が決める。車の側にダート専用の摩擦の鍵は無い。タイヤの摩擦に路面の FRICTION が掛かるとみなしている（AC の式は公開されていない）。</li>
+<li>車の側で効くのはタイヤの係数と、CSP の <code>TYPE_HINT</code>（CSP の wiki「Cars – Tyre Types」）。<code>GRAVEL</code> はオフロードのタイヤ（CSP 0.2.4-preview1 から）で、この車が走る回は SurfacesFX が有効になる。コースが路面の種類（<code>_EXT_SURFACE_TYPE</code>）を書いていなければ、CSP が DIRT_ADDITIVE ≥ 0.7、または ≥ 0.3 で FRICTION &lt; 0.9 か WAV が grass・gravel・sand の面を砂利とみなす（wiki「Tracks – Surface tweaks」）。砂の物理も変わる。SurfacesFX が砂利の上で何をどれだけ変えるかは wiki に書かれていない（未確認）。CSP が無い AC は知らない鍵として読み飛ばすとみなした（未確認）。</li>
+<li><b>コンパウンドはダート 1 種だけ</b>（舗装用は残さない）。理由: (1) 実車のバギーは同じブロックタイヤで舗装も走り、舗装との違いは路面の FRICTION が出す。(2) 2 種にすると値・根拠・Kunos との照合・ゲームでの確かめが 2 倍になるのに、舗装用の性格を決める資料（意味の分かる鍵）はダート用と同じしか無い。(3) <code>TYPE_HINT</code> はコンパウンドごとで、舗装用（<code>TREADED</code>）を足すと雨の扱いも変わり、確かめる組が増える。</li>
+</ul>
+<p><b>タイヤ</b>（前の版は神奈中バス MOD・HT81S MOD を経て来た型で、46 値が Kunos の MX-5 の Street と同じだった）。鍵の意味の出どころは、Kunos の tyres.ini の注記（「注記」）、CSP の wiki（「CSP」）、掲示板などの通説で一次資料で確かめていない物（「通説」）、資料で確かめられなかった物（「未確認」。狙いは載せず、値は仮置き）に分けた。</p>
+<div class="tbl"><table>
+<tr><th>鍵</th><th>前の版</th><th>新（前／後）</th><th>意味（出どころ）</th><th>決め方</th></tr>
+<tr><td>NAME・TYPE_HINT</td><td>Off-road・無し</td><td>Dirt・GRAVEL</td><td>CSP のタイヤの種類</td><td>ダートの SurfacesFX を有効にする</td></tr>
+<tr><td>DY_REF・DY0</td><td>1.00</td><td>0.93</td><td>基準荷重での横の摩擦係数（通説）</td><td>仮定: ブロックタイヤは舗装で溝の分だけ接地が減る。前の版の自作の値から 7% 下げる</td></tr>
+<tr><td>DX_REF・DX0</td><td>1.05</td><td>1.02</td><td>同じく縦（通説）</td><td>仮定: ブロックの縁が前後に食い込み、縦は 3% だけ下げる。縦 / 横 = 1.10（横より縦が強い）</td></tr>
+<tr><td>LS_EXPY・LS_EXPX</td><td>0.85・0.85</td><td>0.88・0.91</td><td>荷重の感度の指数（通説: μ ∝ (Fz/FZ0)^(LS−1)）</td><td>仮定: 緩い路面のせん断の強さは押し付ける力にほぼ比例（モール・クーロン）。縦はさらに 1 に近く</td></tr>
+<tr><td>DY1・DX1</td><td>−0.05・−0.046（Kunos と同じ）</td><td>−0.0734／−0.0489・−0.0604／−0.0402</td><td>古い版の荷重の感度と推測（未確認）</td><td>計算: LS_EXP の式の FZ0 での傾き（μ / kN）＝ μ (LS−1) / (FZ0/1000)</td></tr>
+<tr><td>FRICTION_LIMIT_ANGLE</td><td>8.9°</td><td>7.0°／11.0°</td><td>力の山の滑り角（注記）</td><td>仮定。最初は低圧・背の高い側面・ブロックのよじれで 前 11.0°・後 10.2° にしたが、ユーザーの指摘「ハンドルをきってもあまり曲がらない」で直した（下の「曲がらない指摘への直し」）: 峠の試走で前の滑り角が後ろの 2〜3 倍あり、前の角度を 0.77 倍にすると前の滑り角もほぼ 0.78 倍になった（この値がゲームの中の横の硬さをほぼ決めている）。前が先に力を出し、後ろは大きな角度まで粘る（後ろから穏やかに滑り出す。ダートで向きを変えやすい）</td></tr>
+<tr><td>FALLOFF_LEVEL</td><td>0.87</td><td>0.92</td><td>山を越えた後に残る割合（CSP は鍵の名だけ、意味は通説）</td><td>狙い: 滑ってからの落ち込みが小さい（8%）</td></tr>
+<tr><td>FALLOFF_SPEED</td><td>4</td><td>3.2</td><td>落ち込みの速さ。向きは未確認</td><td>仮置き</td></tr>
+<tr><td>FLEX</td><td>0.001113（MX-5 と同じ）</td><td>0.0003946／0.0008769</td><td>荷重で増える滑り角（注記）</td><td>計算: 静止荷重で足す角度 前 0.6°・後 2.0° を FZ0 で割る（単位を「度 / N」と読んだのは仮定）。最初は 前 1.6°・後 1.4°。曲がらない指摘で前を硬く・後ろを柔らかく</td></tr>
+<tr><td>RELAXATION_LENGTH</td><td>0.07137 × r / 0.292（MX-5 の値を半径で伸ばした）</td><td>0.0892／0.1152 m</td><td>横の力の遅れの長さ（タイヤの力学の一般論）</td><td>計算: 断面の高さ（前 0.178・後 0.230 m）× 0.5（比は仮定）</td></tr>
+<tr><td>DAMP</td><td>500 × FZ0 / 2317（HT81S の基準）</td><td>469／629</td><td>タイヤの縦の減衰</td><td>計算: 2 ζ √(RATE × ばね下)、ζ = 0.12（仮定: 低圧のゴムは損失が大きい）</td></tr>
+<tr><td>PRESSURE_STATIC・IDEAL</td><td>18・20 psi</td><td>13・14 psi</td><td>冷えた空気圧・最良の空気圧（注記）</td><td>仮定: 大型 UTV のブロックタイヤの使い方（10〜15 psi）。温まって 1 psi 上がった所が最良</td></tr>
+<tr><td>PRESSURE_SPRING_GAIN</td><td>RATE × 7834 / 250675（MX-5 の比）</td><td>3,149／4,724</td><td>1 psi あたりの縦ばねの増え（注記。基準の空気圧は未確認）</td><td>計算: 縦ばねの 35% を空気が受け持つ（仮定）として 0.35 × RATE / 13。注記の「26 psi 基準」の読みでも既定圧で RATE の 65% までしか下がらない</td></tr>
+<tr><td>PRESSURE_D_GAIN</td><td>0.004</td><td>0.00786</td><td>圧が上がって接地が減る分（注記）</td><td>計算: 最良から 10% ずれて 1.1% のグリップ（仮定）を 1 psi あたりに直す</td></tr>
+<tr><td>ROLLING_RESISTANCE_0・1・SLIP</td><td>10・0.000973・4668（MX-5 と同じ）</td><td>14・0.00115・5400</td><td>定数・速さ²・滑り角の項（注記。単位は未確認）</td><td>狙い: ブロックタイヤは同じ荷重で転がり抵抗が大きい。量は単位が分からないので仮置き</td></tr>
+<tr><td>CAMBER_GAIN・DCAMBER_0・1</td><td>0.11・1.1・−13</td><td>0.085・0.7・−7</td><td>キャンバーを滑り角に足す倍率、キャンバーによる摩擦の変化（注記の式）</td><td>仮定: ブロックの肩は角ばり、キャンバーの効きは小さい（3° で −1.7%）</td></tr>
+<tr><td>SPEED_SENSITIVITY</td><td>0.003657</td><td>0.0042</td><td>速さによる摩擦の下がり方（注記）</td><td>仮定: 速いとブロックがよじれる</td></tr>
+<tr><td>RADIUS_ANGULAR_K</td><td>0.01</td><td>0.023</td><td>回転で伸びる半径（注記: mm = K × ω）</td><td>計算: 130 km/h で後輪 1.8 mm（仮定）</td></tr>
+<tr><td>XMU・FLEX_GAIN・CX_MULT・BRAKE_DX_MOD</td><td>0.28・0.0315・1.02・0.05</td><td>0.31・0.026・1.06・0.06</td><td>未確認</td><td>仮置き（ゲームで変だったら最初に疑う）</td></tr>
+<tr><td>熱（SURFACE・PATCH・CORE_TRANSFER、FRICTION_K、ROLLING_K、GRAIN・BLISTER、COOL_FACTOR）</td><td>MX-5 と同じ</td><td>0.011・0.00021・0.00041、0.045、0.27、1.3／0.22・1.3／0.33、3.0</td><td>注記の意味（INTERNAL_CORE_TRANSFER・SURFACE_ROLLING_K は未確認）</td><td>狙い: ダートでは温まりにくく、温度でグリップがあまり変わらない。ブロックの溝で熱が横に伝わりにくく、風で冷えやすい</td></tr>
+<tr><td>温度の表 <code>tcurve_dirt.lut</code></td><td><code>tcurve_street.lut</code>（Kunos と同じ 12 行）</td><td>10 行: 0 °C 0.90、50〜90 °C 1.00、140 °C 0.955、245 °C 0.71</td><td>温度 → グリップの倍率</td><td>狙い: 幅の広い台地（ダートで温度を気にしなくてよい）</td></tr>
+<tr><td>摩耗の表 <code>dirt_front.lut</code>・<code>dirt_rear.lut</code></td><td><code>street_*.lut</code>（Kunos と同じ 11 行）</td><td>9 行: 新品 98.8%、慣らし 4 km で 100%、230 km で 86%。後ろは 0.85 倍の距離</td><td>仮想の km → グリップ %</td><td>仮定: 新品のブロックは角が立ってよじれる。後ろは駆動の 60% を受け持つ</td></tr>
+</table></div>
+<p>変えなかった物: 大きさ（WIDTH・RADIUS・RIM_RADIUS）、縦のばね RATE（静止のつぶれ 0.013 m から）、FZ0（静止荷重）、回転の慣性（M1 の自作の値に M K²）。</p>
+<p><b>Kunos との一致 0</b> は <code>tests/test_tyres.py</code> で確かめる: <code>refs/borrowed</code> の 2 台（quattro の <code>data/</code> と、MX-5 の <code>data.acd</code> を展開した物）の tyres.ini の全コンパウンド・全熱の節の同じ鍵の値と、こちらの数値の鍵（書式の VERSION・USE_LOAD・INDEX を除く 92 個）を数として比べて一致 0。lut は Kunos のタイヤの lut の全行と、こちらの 3 本の全行を比べて一致 0。Kunos・HT81S の値を倍率で伸ばす式（2317・0.07137 / 0.292・7834 / 250675 など）が道具に残っていないことも確かめる。前の版では同じテストが 54 個の鍵と lut の 22 行の一致を見つけた。</p>
+<p><b>足まわり・差動・ブレーキ</b>（前 → 後。「計算」はこの車の重さ・寸法からの式、「仮定」は考え方から置いた値。考え方はラリー車・UTV の一般的な物で、数値の資料は無い）:</p>
+<div class="tbl"><table>
+<tr><th>値</th><th>2026-11-29</th><th>ダート向け</th><th>決め方</th></tr>
+<tr><td>車高（地上高）</td><td>0.286 m</td><td>同じ</td><td>据え置き。kn5 の車体と車輪の位置・<code>hardpoints</code>・舵角のすき間（§5）と結び付いていて、物理だけ変えると見た目と合わなくなる。0.286 m は大型 UTV（0.3 m 前後）に近い</td></tr>
+<tr><td>ばねの固有振動数</td><td>前後 1.316 Hz</td><td>前 1.15・後 1.30 Hz</td><td>仮定: ダートでは柔らかく。後ろを約 13% 高くする（フラットライド: 後輪が前輪の WB / 速さ 後に同じ凹凸を越え、後ろの揺れが追いついてピッチが早く消える）</td></tr>
+<tr><td>ばね定数（車輪の位置）</td><td>前 8,363・後 13,215 N/m</td><td>前 6,391・後 12,903 N/m</td><td>計算: ばね上の重さ × (2πf)²</td></tr>
+<tr><td>静的たわみ</td><td>前後 0.144 m</td><td>前 0.188・後 0.147 m</td><td>計算: g / (2πf)²。車高は ROD_LENGTH で保つ</td></tr>
+<tr><td>減衰比（遅い側）</td><td>縮み 0.30・伸び 0.45</td><td>縮み 0.30・伸び 0.50</td><td>仮定: 伸びを縮みの約 1.7 倍（凹凸で縮んだ後に跳ね返らない）</td></tr>
+<tr><td>減衰（速い側）</td><td>縮み 0.1 m/s から 0.8 倍・伸び 0.14 m/s から 0.9 倍</td><td>縮み 0.12 m/s から 0.5 倍・伸び 0.20 m/s から 0.8 倍</td><td>仮定: 石・わだちの鋭い突き上げを縮みで逃がし、伸びは遅すぎて沈み込まない（パックダウン）程度に</td></tr>
+<tr><td>スタビ</td><td>前 3,800・後 5,900 N/m（ばね × 0.45）</td><td>前 2,330・後 3,370 N/m</td><td>計算: 1 g あたりのロール角 6.0°（仮定。前の版は同じ式で 4.5°）、ロールの硬さの前の割合 0.36（仮定: 重さの割合 0.40 より少し後ろへ寄せ、前の外輪に荷重を集めすぎない。最初は 0.48 で前 4,170・後 1,520 だったが、峠で旋回の荷重の移りの前の分担が 0.50 まで上がり、曲がらない一因だった）。ロールの硬さ = Σ(ばね / 2 + スタビ) × トレッド²、スタビは左右の travel の差に掛かると読んだ（AC の式は未確認）</td></tr>
+<tr><td>バンプストップ</td><td>前後 100,200 N/m</td><td>前 81,300・後 105,900 N/m</td><td>計算: 4 g の着地（仮定）を、パッカーに当たってから 0.03 m（仮定）で受け止める = (4 g m − ばね × パッカーの位置) / 0.03</td></tr>
+<tr><td>差動 前（POWER・COAST・PRELOAD）</td><td>0.05・0.05・0</td><td>0.05・0.03・0</td><td>仮定: ほぼ開いた差動。締めた前の差動はアクセルで車をまっすぐ引っぱり、曲がりにくくする（最初は 0.20・0.10・30 にしたが、曲がらない指摘で開いた）</td></tr>
+<tr><td>差動 中央</td><td>0.08・0.05・0</td><td>0.12・0.05・0</td><td>仮定: 前後のタイヤ径の違いで中央は常に 12.7% 滑るので、締めると前から後ろへトルクが移ってタイヤを引きずる。弱いまま、PRELOAD 0（常に滑るのでプリロードはずっと抵抗になる）</td></tr>
+<tr><td>差動 後ろ</td><td>0.15・0.08・5</td><td>0.25・0.12・30 N·m</td><td>仮定: 駆動の 60% を受け持ち、片輪が浮いても進む中くらいのロック。締めすぎると旋回で内外の輪の回転差を許さず曲がりにくい（最初は 0.45・0.25・80 にしたが、曲がらない指摘で緩めた）。PRELOAD は跳ねて片輪が抜けたときに反対の輪へトルクを残す</td></tr>
+<tr><td>ブレーキの前後の配分</td><td>0.60</td><td>0.58</td><td>計算: ダートの減速度 0.80 g（仮定）で前後が同時にロックする理想。止まるときの前の荷重の割合 0.40 + 0.80 × 0.585 / 2.275 = 0.606 と前の制動力の割合を等しくおく（舗装の 1.0 g なら 0.63）。<b>ダートを優先した代わりに、舗装で 0.80 g を超えて踏むと、ABS が無いので後輪が先にロックする</b>（前の版の 0.60 は 0.89 g が境だった）</td></tr>
+<tr><td>ブレーキの最大の減速度・ハンドブレーキ</td><td>1.0 g・980 N·m</td><td>同じ</td><td>据え置き</td></tr>
+<tr><td>ABS・TC</td><td>無し</td><td>無し</td><td>仮定: 緩い砂利では、タイヤが止まって前に砂利の楔ができるほうが止まりやすいとされ、ABS で距離が伸びる。実車のバギーにも多くは無い</td></tr>
+<tr><td>setup.ini の空気圧の幅</td><td>10〜30 psi</td><td>8〜22 psi（1 刻み）</td><td>既定の 13 psi の前後。下は砂・泥、上は舗装・高速</td></tr>
+</table></div>
+<p><b>机上で確かめた値</b>:</p>
+<ul>
+<li>止まった後の揺れ（§8 の 2）: <code>tools/ride_sim.py</code>（車全体の上下・ピッチ・ロールとばね下 4 輪、タイヤの縦ばね・減衰、ダンパーの折れ線、スタビ、パッカー）で、susp モードと同じく travel を約 0.10 m 動かしてから離し、M5 と同じ閾値（travel ±1 mm・ピッチ／ロール ±0.05°）で測った。力を 0.5 秒でなだらかに抜くと 押し下げ 1.04・引き上げ 1.40・ロール 0.86 秒、一気に抜くと 1.58・1.70・1.53 秒で、どれも 2 秒未満。前の版の値は同じ模型で 1.15・1.19・0.72 秒（なだらか）で、ゲームの実測（0.75・1.06・0.52 秒、<code>susp_drift_20261130_005424</code>）より長めに出る。静止の travel は前の版で模型 0.144 m、ゲーム 前 0.147・後 0.145 m。</li>
+<li>全制動の前のめり（<code>ride_sim.brake_dive</code>。減速度を一気に掛け、アームのアンチダイブは無いとみなした安全側）: 前 1 輪に移る荷重は 1.0 g で 977 N、前のばね 6,391 N/m で釣り合いの沈み 0.153 m（縮み側のストローク 0.182 m の 84%。前の版は 0.117 m・64%）。踏み始めの行き過ぎで、<b>舗装の 1.0 g ではパッカーを 17 mm 越え</b>（バンプストップが受ける。4 g の着地を 30 mm で受け止める硬さの範囲）、釣り合った後はパッカーの 29 mm 手前。ダートの 0.8 g では 5 mm 越え。前の版は 1.0 g で 8 mm 手前だった。前の振動数を 1.20・1.25 Hz に上げても、パッカーの位置が静的たわみと一緒に動くので 1.0 g で 13・9 mm 越えのまま（越えなくするには前の版の 1.3 Hz 程度に戻すことになる）。ダートで柔らかくするほうを取り、舗装の全制動で一瞬バンプストップに当たることは受け入れた。</li>
+<li>最高速（§8 の 5）: ギア比は変えていない（1 速の決め方の <code>rolling_coeff</code> 0.015 も同じ）。机上の釣り合いは 133.5 km/h（8,727 rpm）のまま。転がり抵抗を c_rr 0.020 にすると 132.9 km/h、ダートの 0.030（仮定）で 131.8 km/h（8,618 rpm）。どれも 120〜140 km/h に入り、リミッター（9,000 rpm）の手前。AC の中の転がり抵抗（タイヤの ROLLING_RESISTANCE_*）は大きくしたので、ゲームの drag400 では M5 の 131.6 km/h より少し下がる見込み（量は未確認）。</li>
+</ul>
+<p><b>空力の表とブレーキの温度も作り直した</b>（2026-11-30。前の版は神奈中バス MOD を経て、他の作者の HT81S MOD の値・形だった）:</p>
+<ul>
+<li><code>wing_body_AOA_CD.lut</code>: 角ばった物体として、迎え角 α で風を受ける面積が「前面 × |cos α| ＋ 上から見た面積 × |sin α|」に増え、面積あたりの係数は CD のまま、とみなした（仮定）。CD(α) = 0.8 × (|cos α| + 1.378 |sin α|)、1.378 = 全長 3.64 × 当たり判定の板の幅 1.17 / 前面面積 3.091。−30〜30° の 13 行（0° で 0.8、±2.5° で 0.847、±30° で 1.244）。前の版は HT81S の表を 0.8 / 0.36 倍した物で、±2° で 0.5% しか増えなかった。ピッチ 0.5° で 1.2% 増えるので、ゲームの最高速は少し下がりうる（量は未確認）。</li>
+<li><code>wing_body_AOA_CL.lut</code>: 上から見た面に直角に受ける力の上向きの成分、CL(α) = 0.8 × 1.378 × sin α |sin α| cos α（0° の行は無い）。<code>CL_GAIN</code> は 0 のままで、効いていない（前の版は HT81S と同じ 0 の行）。</li>
+<li>壊れたときに足す抵抗 <code>ZONE_*_CD</code>: 前 0.008・後 0.003・左右 0.006（仮定。前の版は HT81S と同じ 0.005・0.01）。</li>
+<li>ブレーキの温度の曲線（<code>brakes.ini</code> の PERF_CURVE）: 0 °C 0.88、220〜420 °C で 1.00、800 °C で 0.50 の 8 点（仮定: 公道用のパッド）。COOL_SPEED_FACTOR は前 0.021・後 0.016（車輪がむき出しで風が当たる。仮定）。前の版の曲線と COOL_SPEED_FACTOR 0.015・0.010 は HT81S と同じだった。</li>
+<li>HT81S・Kunos と一致しないことを <code>tests/test_own_tables.py</code> で確かめる（HT81S の展開済みの data はこのリポジトリの外の <code>ac_swift_zc32s</code> にあり、無ければ飛ばす）。</li>
+</ul>
+
+<h2 id="s8">8. 完了の判定</h2>
+<h3>この Mac で</h3>
+<ul>
+<li>寸法 ±20 mm（メッシュから実測）／kn5 を読み戻してノード名・マテリアル名・三角形数が決まりどおり／5 枚との照合で違いを全部直した。</li>
+</ul>
+<h3>ゲームで（ゲーム PC）</h3>
+<div class="note"><b>試走は承認なしでこちらの判断で走らせる</b>（2026-11-29 ユーザー決定の変更）。問題なしと判断できた段階でユーザーに判断を仰ぐ。1 本で多く確かめられるよう、試験用の kn5 は輪ごとに違う設定を割り当ててまとめてよい。</div>
+<p>コース: <code>drift</code>、<code>ks_drag</code> の <code>drag400</code>、<code>yabitsu</code> の <code>s1_up</code>。砂利のコースがあれば追加（M1 で確かめる）。</p>
+<ol>
+<li>読み込まれ、AC と CSP のログにこの車のエラーが無い。</li>
+<li>止まって 2 秒以内に揺れが収まる。</li>
+<li><code>s1_up</code> を自動運転で 80 秒以上、ひっくり返る・跳ねる・底を打ち続けることが無い（バスでユーザーが可とした 80 秒。私の判断）。</li>
+<li><b>縮みきり・伸びきり・ハンドルいっぱいで、アーム・ばね・ドライブシャフトが車輪に付いて動き、外れて見えない。</b></li>
+<li><code>drag400</code> でリミッターを超えない。最高速 120〜140 km/h（仮定の幅）。</li>
+<li>車外と運転席の視点で破綻が無い。ハンドルと回転計の針が動く。</li>
+<li>ライト・ブレーキ灯・エンジン音（M4 以降）。</li>
+</ol>
+<p>外れたら直して測り直す。1 項目 3 回まで、外れたままなら測った値を添えて報告する。</p>
+<h3 id="dirtplan">ダートの試走の計画（2026-11-30。まだ流していない）</h3>
+<p>§7「ダート向けの決め直し」の値をゲームで確かめる計画。合否の数値は流す前にここで決めておき、後から動かさない。1 本ずつ流し、1 本ごとに記録（<code>export/ac/&lt;タグ&gt;/</code>）を読んでから次へ進む。</p>
+<p><b>コースの選び方</b>（ゲーム PC の <code>content\tracks</code> を読むだけで探す。まだ探していない）:</p>
+<ul>
+<li><code>surfaces.ini</code> に、<code>_EXT_SURFACE_TYPE=GRAVEL</code>・<code>SAND</code>、または DIRT_ADDITIVE ≥ 0.3 で FRICTION &lt; 0.9 か WAV が gravel・sand・grass の面がある物（CSP がダートとみなす条件。§7）。その面の FRICTION・DAMPING・DIRT_ADDITIVE・IS_VALID_TRACK を控える。</li>
+<li>drive（自動運転）に使うには <code>ai\fast_lane.ai</code> が要る。circle・skid（下の案）に使うには、ダートの広い平地か幅の広い区間が要る。</li>
+<li>見つからなければ、ダートの項目は「確かめられない」と書き、舗装の項目だけ流す。</li>
+</ul>
+<p><b>流す順と見る値</b>（タグは <code>&lt;mode&gt;_&lt;track&gt;_&lt;日時&gt;</code>。数値は CSV の 10 Hz の行から数える）:</p>
+<div class="tbl"><table>
+<tr><th>#</th><th>モード・コース</th><th>確かめたいこと</th><th>見る値と合格の数値</th></tr>
+<tr><td>1</td><td>susp・drift（平地の舗装）</td><td>読み込み、静止の高さ、揺れの収まり（§8 の 1・2）</td><td>AC と CSP のログにこの車の ERROR が無い（M5 の 2 種 <code>GEAR COULD NOT FIND GEAR_n</code>・<code>KEY_NOT_FOUND: [WATER_TEMP] LUT</code> も、新しい <code>KEY_NOT_FOUND</code> も無い。<code>tyres.ini</code> の <code>TYPE_HINT</code> を AC が知らない鍵として書くかも見る）。静止の travel が見積もり 前 0.194・後 0.149 m の ±0.010 m。力を抜いた後 2 秒以内に M5 と同じ閾値に収まる（机上 0.86〜1.40 秒）</td></tr>
+<tr><td>2</td><td>accel・ks_drag の drag400</td><td>加速と最高速（§8 の 5）</td><td>0〜100 km/h が 8.5〜10.5 秒（M5 は 9.1 秒）。最高速 120〜140 km/h、最高回転 9,000 rpm 未満。最高速の直前 3 秒の加速度が 0.01 m/s² 未満（頭打ち）。<b>セットアップのギアの既定が drivetrain.ini のとおり</b>: 6 速の 7,000 rpm 以上の行で、速さ / 回転数が 1,000 rpm あたり 14.6〜15.2 km/h（M5 の実測 14.89、机上 15.29 を M1 の較正で −2.5% した 14.91。5 速のままだと 12.7 で、最高速が約 120 km/h に落ちる）</td></tr>
+<tr><td>3</td><td>drive・yabitsu の s1_up、<code>run.sh yabitsu s1_up drive 95</code></td><td>峠 80 秒（§8 の 3）、舗装の制動</td><td>動いている行（km/h &gt; 1）× 0.1 秒が 80 秒以上。ロールの最大 &lt; 35°（ひっくり返らない）。1 輪の荷重 0 が 5 行（0.5 秒）以上続かない。travel が PACKER_RANGE（前 0.370・後 0.342）を超える行が 3 行連続しない（強いブレーキの踏み始めに前が 1〜2 行越えるのは机上の見込みどおり）。ブレーキ中（brake &gt; 0.5）に後輪の滑り率が −0.3 より小さい行が 5 行以上続かず、そのときのヨー角速度が 20°/秒 未満（後輪が先にロックしても回らない）</td></tr>
+<tr><td>4</td><td>drive・ダートのコース（AI の線あり）、95 秒</td><td>ダートで走れる、跳ねる・底を打ち続けない</td><td>#3 と同じ数値。加えて、4 輪の荷重 0 が同時に 0.5 秒以上続いた所（ジャンプ）の後、2 秒以内にピッチが ±2° に戻る</td></tr>
+<tr><td>5</td><td>accel・ダートの直線</td><td>ダートの加速と前後の滑り</td><td>0〜100 km/h の秒数を記録（合否なし。舗装の #2 との差を見る）。1〜2 速の間の後輪の滑り率の中央値が 0.25 未満（後ろの LSD で片輪だけ空転し続けない）</td></tr>
+<tr><td>6</td><td>circle・ダートの平地</td><td>低速のフルロックで回れる</td><td>10 km/h 前後でフルロックのまま 1 周以上回り、ヨーの向きが変わらない（スピンしない）。外側の前輪の回転半径 6.1 m（§7）の ±1.5 m</td></tr>
+<tr><td>7</td><td>skid（新しいモードの案）・舗装とダートの平地</td><td>一定の半径での横 G、滑ってからの落ち込み、立て直し</td><td>横 G = 速さ × ヨー角速度（位置の記録から）。舗装の最大 0.80〜0.95 g（横の摩擦 0.93 と荷重の感度から）。ダートは路面の FRICTION × 0.93 の ±0.1 g。最大を越えてさらに速さを上げても、横 G の落ち込みが最大の 12% 以内（FALLOFF 0.92 の狙い）。アクセルを戻してハンドルを戻した後、1.5 秒以内にヨー角速度が 5°/秒 未満になり、向きの変化が 90° を超えない（立て直せる）</td></tr>
+<tr><td>7b</td><td>drive の撮影（#3 の 30 秒ごとの写真）と、新しく 車外 10・25・40・50 m の固定の視点の写真</td><td>運転席が 43 m まで消えない（<code>lods.ini</code> の COCKPIT_HR の DISTANCE_SWITCH を 7 → 43 m にした）。選択画面とゲームの中の名前</td><td>10〜43 m では運転席の中（ハンドル・計器・運転手）が見え、50 m では LOD C で中が無くてよい。選択画面（Content Manager の一覧・AC の車の選択）と、ゲームの中の名前の表示が「Dash No01 Emperor」</td></tr>
+<tr><td>8</td><td>夜の drive・ダートのコース（<code>NIGHT=1</code>、任意）</td><td>灯火の見え方は M5 で確かめたので、ダートで新しく見る物は無い</td><td>流さない</td></tr>
+</table></div>
+<p><b>試走の道具に足す案</b>（まだ足していない。足すときは <code>run.sh</code> の mode の <code>case</code> と秒の既定、<code>tests/probe_sim.py</code>・<code>tests/test_probe_sim.py</code> も一緒に直す）:</p>
+<ul>
+<li><b>skid モード</b>: 止まった所から、ハンドルを一定（例えば右 0.25）に保ち、アクセルを速さの目標で動かす。目標は 15 km/h から 1 km/h ずつ上げ、各段で 3 秒保つ。横 G が 3 段続けて上がらなくなったら（滑り始め）、2 段だけ続けて落ち込みを見て、アクセルを 0・ハンドルを 0 にして立て直しを記録する。壁に近づいたら（<code>GUARD_DIST</code> と同じ見張り）止める。平地が要る。</li>
+<li><b>CSV に路面の列を足す</b>: 輪ごとの路面の種類と路面の摩擦（CSP の Lua の <code>ac.StateWheel</code> にある路面の値。鍵の名は CSP の SDK で確かめてから使う）。どの輪がダートの上にいたかを数えるため。</li>
+<li><b>遠くからの撮影</b>: drive の撮影に、車の真横 10・25・40・50 m の固定の視点を足す（運転席の切り替えの距離を見るため）。</li>
+<li><b>coast モード</b>（任意）: 110 km/h まで加速してからニュートラルで惰行し、速さの落ち方から転がり抵抗と空気抵抗を分ける（ROLLING_RESISTANCE_* の単位が分からないので、ゲームでの量をここで測る）。</li>
+</ul>
+
+<h3 id="dirtresult">ダートの試走の結果（2026-11-30）</h3>
+<p>写真: <a href="../../progress/m5_dirt_runs.jpg">m5_dirt_runs.jpg</a>。記録は <code>export/ac/&lt;タグ&gt;/</code>（git に入らない）。#1〜#3 は物理 2e69c8c の build（a6f7334 の作業ツリーから組んだ物）、#6 は e202139 の build。どの回も race.ini・video.ini は SHA256 の照合で元に戻り（restored=True）、crashed=False。集計の閾値は上の計画のまま。収まりは「力が 0 になった行から、4 輪の travel ±1 mm・ピッチ／ロール ±0.05° に入ってそのまま出ないまで」（同じ方法で M5 の 005424 は 0.64・0.95・0.42・0.62 秒）。</p>
+<div class="tbl"><table>
+<tr><th>#</th><th>タグ</th><th>結果</th><th>数値</th></tr>
+<tr><td>コース探し</td><td>―</td><td><b>ダートの道のコースは無い</b></td><td>ゲーム PC のコース 108 本の surfaces.ini 2,291 面を読んだ。ダートとみなされる面（GRAVEL・SAND、DIRT_ADDITIVE ≥ 0.7、または ≥ 0.3 で FRICTION &lt; 0.9 か WAV が grass・gravel・sand）を持つコースは 59 本あるが、どれも路肩・ランオフ・芝・空き地で、走る道そのものがダートのコースは無い（候補の空き地: <code>driftplayground_2021</code> の GRAVEL FR 0.8・<code>pk_irohazaka_tester</code> の GRAVEL 0.8・<code>ks_black_cat_county</code> の OFF 0.7。どこにあるかは未確認）。計画の決まりどおり #4・#5・#7 は流していない</td></tr>
+<tr><td>1</td><td><code>susp_drift_20261130_081419</code></td><td><b>合格</b></td><td>AC のログの ERROR はこの車のものは <code>NO STAT FOR dash_emperor</code>（走行記録が無いという知らせ）だけ。M5 の 2 種（<code>GEAR COULD NOT FIND GEAR_n</code>・<code>KEY_NOT_FOUND: [WATER_TEMP] LUT</code>）は消え、新しい <code>KEY_NOT_FOUND</code> も無い（<code>TYPE_HINT</code> も読み飛ばされた）。CSP のログに ERROR 無し。静止の travel 前 0.197・0.196、後 0.148・0.147 m（見積もり 0.194・0.149 の ±0.010 に入る）。収まり 押し下げ 0.65・引き上げ 0.95・左ロール 0.43・右ロール約 0.6 秒（右ロールは窓の終わりまでで数えると 1.47 秒だが、0.6 秒で一定になった後、次の状態でハンドルを切り始めた分）。机上の見込み 0.86〜1.40 秒より短い</td></tr>
+<tr><td>2</td><td><code>accel_ks_drag_20261130_081646</code></td><td><b>合格</b></td><td>0〜100 km/h 9.4 秒。最高速 129.9 km/h（M5 は 131.6。転がり抵抗と CD の迎え角依存を大きくした分）、最高 8,737 rpm、最高速の直前 3 秒の加速度 0.0038 m/s²（頭打ち）。6 速の 7,000 rpm 以上で 1,000 rpm あたり 14.88 km/h（M5 は 14.89）で、セットアップのギアの既定は drivetrain.ini のとおり</td></tr>
+<tr><td>3</td><td><code>drive_yabitsu_20261130_081842</code>（95 秒）</td><td><b>合格</b></td><td>動いていた時間 90.5 秒（80 秒以上）。ロールの最大 5.6°、1 輪の荷重 0 の連続 0 行、パッカー越えは右前の最長 2 行（5.7 mm）。強いブレーキ（&gt; 0.5）の行は 3 行だけで、後輪の滑り率 −0.3 未満は無かった（AI が強く踏まなかったので、後輪が先にロックする場面は確かめられていない）。10 Hz の 1 行の最大の移動は 4.67 m で、瞬間移動は無い。運転席の写真で、文字盤の数字（回転計 0〜10、油圧 200〜800、水温 40〜120、燃料 E・½・F）は欠けやずれ無く出ている</td></tr>
+<tr><td>6</td><td><code>circle_drift_20261130_082146</code>（舗装、参考）</td><td><b>一部</b></td><td>フルロック 10〜13 km/h で、車の原点の回転半径 5.76 m（外側の前輪に直して約 6.8 m、基準 6.1 ±1.5 m に入る）。スピンはしない。ただしフルロックは 3.4 秒・96° で終わっていて、1 周は回っていない（circle モードの道具の時間の都合と推測。確かめていない）</td></tr>
+<tr><td>7b</td><td>―</td><td><b>確かめていない</b></td><td>車外 10〜50 m の固定の視点は道具に無く（計画の「足す案」のまま）、選択画面と名前の表示・セットアップの画面（空気圧 8〜22 psi・ギア 6 段）は、試走が選択画面を通らずに race.ini で起動するので撮れない。ファイルでは <code>ui_car.json</code>・<code>car.ini</code> の名前が「Dash No01 Emperor」、<code>setup.ini</code> の空気圧が 8〜22、<code>[GEAR_1]</code>〜<code>[GEAR_6]</code> があることを validate とテストで確かめている</td></tr>
+</table></div>
+
+<h3 id="understeer">曲がらない指摘への直し（2026-11-30）</h3>
+<p>ユーザーの指摘「ハンドルをきってもあまり曲がらない」（遊んだのは M5 の版）。峠 s1_up の自動運転の記録で、ハンドルの角度が一定の区間（定常の旋回）の「走った軌跡の曲率 ÷ ハンドルどおりの曲率 tan(前輪の角度) / WB」を、横 G ごとに比べた（1 なら舵どおり、小さいほどアンダーステア）。</p>
+<div class="tbl"><table>
+<tr><th>版（タグ）</th><th>横 G 0.15〜0.35</th><th>0.35〜0.55</th><th>0.55〜0.9</th><th>50〜80 km/h</th><th>横 G 0.35〜0.55 の前・後の滑り角</th></tr>
+<tr><td>M5 の版（<code>drive_yabitsu_20261130_003219</code>）</td><td>0.44</td><td>0.46</td><td>0.28</td><td>0.37</td><td>2.5°・1.5°</td></tr>
+<tr><td>ダート向け（<code>…_081842</code>）</td><td>0.39</td><td>0.32</td><td>0.25</td><td>0.34</td><td>4.1°・1.8°</td></tr>
+<tr><td>案 B: スタビ・差動と前 8.5°（<code>…_090726</code>）</td><td>0.47</td><td>0.43</td><td>0.32</td><td>0.38</td><td>3.1°・1.7°</td></tr>
+<tr><td><b>案 C = 今の値（<code>…_091145</code>）</b></td><td><b>0.70</b></td><td><b>0.66</b></td><td><b>0.60</b></td><td><b>0.69</b></td><td>2.6°・2.0°</td></tr>
+</table></div>
+<ul>
+<li>原因: 前のタイヤの横の硬さが後ろに比べて足りなかった（前の滑り角が後ろの 2〜3 倍）。それに、スタビの前の割合 0.48 で旋回の荷重の移りの前の分担が 0.50（M5 の版は 0.415）まで上がっていたことが加わった。前後の空転（滑り率 約 1%）、重さの配分（前 0.406）、上下の動きでのトーの変化（0°）、アクセルの有無は原因でなかった。</li>
+<li>変えた値: 前の FRICTION_LIMIT_ANGLE 11.0 → 7.0°・後 10.2 → 11.0°、FLEX の角度 前 1.6 → 0.6°・後 1.4 → 2.0°、スタビの前の割合 0.48 → 0.36、差動 前 0.20/0.10/30 → 0.05/0.03/0・後 0.45/0.25/80 → 0.25/0.12/30。案 B（スタビ・差動・前 8.5°）の効き目は小さく、主な効き目は前後のタイヤの角度だった（前の角度を 0.77 倍にすると前の滑り角も 0.78 倍）。スタビと差動と前の角度は同時に変えたので、それぞれの効き目は分けて測っていない。</li>
+<li>オーバーステアの確認（案 C）: 後輪の滑り角の 95% 点 2.46°（M5 の版 3.66°）、後輪が前輪より大きく滑った行 7（M5 の版と同じ）、ヨーの角加速度の 95% 点 19 deg/s²（今まででいちばん低い）。曲がりの途中でアクセルを戻したときに 1 回後輪が 8.8° まで滑ったが、0.5 秒で 1° に戻った。</li>
+<li>残る点: 確かめたのは案 C の 1 本だけ（2 本目の <code>…_091534</code> は AC が読み込みの途中で止まり記録が無い）。案 C では AI が遅く走り（平均 67 km/h、前の版 77）、80 km/h 以上の区間が無い。一度 AI が 72 km/h で 1 速に落とし 9,889 rpm まで回した（AI の変速）。ダートの路面の上では確かめていない。机上の揺れの収まりは変わらず 2 秒未満。</li>
+<li>ハンドルの回る角度（片側 270°・比 12.3）は変えていない。12.3:1 は乗用車（14〜17:1）より速い比で、ハンドルコントローラーではゲームのハンドルが実物に 1:1 で付くので、曲がらない原因ではないとみた（推測。AC の式の資料は無い）。前輪の最大の角度 22° はバギーとしては小さめで、前のダンパーとのすき間からは 27° まで切れる（上げるかは未判断）。</li>
+</ul>
+
+<h2 id="s9">9. 差として残るもの（M5 で書き切り、2026-11-30）</h2>
+<p class="note">根拠の試走の記録と数値は <a href="../../progress/m5_report.md"><code>docs/progress/m5_report.md</code></a>。</p>
+<div class="tbl"><table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>物理の値</td><td>実在の車ではないので、重さ・エンジン・ばね・タイヤはすべて仮定で、実車の資料と比べていない。2026-11-30 のダート向けの決め直し（§7）の後にゲームで確かめたのは、舗装の上だけ: 静止の travel 前 0.197・後 0.148 m（見積もり 0.194・0.149）、止まった後の揺れが 0.43〜0.95 秒で収まる、drag400 で 0〜100 km/h 9.4 秒・最高速 129.9 km/h・最高 8,737 rpm、峠 s1_up を 90.5 秒走って転倒なし、低速のフルロックでスピンしない（§8「ダートの試走の結果」）。<b>ダートの路面の上では確かめていない</b>（ゲーム PC にダートの道のコースが無い）。最高速の余裕は 130 km/h に対して −0.1 km/h（§8 の 5 の 120〜140 km/h には入る）。同じ日に、曲がらない指摘でタイヤ・スタビ・差動を直した（§8「曲がらない指摘への直し」。ゲームで確かめたのは峠 1 本）</td></tr>
+<tr><td>物理の値の出どころ</td><td>ファイルは自作の道具（<code>tools/physics.py</code>・<code>tools/tyres.py</code>）が書く。<b>タイヤの係数と摩耗・温度の表は、2026-11-30 にダート用の自作の値へ作り直した</b>（§7「ダート向けの決め直し」）。前の版は神奈中バス MOD と、その元の HT81S MOD を経て来た型で、照合すると数値の鍵 100 個のうち 54 個が <code>ks_mazda_mx5_nd</code> の Street タイヤなどと同じ、摩耗の表と温度の表は 34 行すべてが Kunos の MX-5・Audi quattro と同じだった。今の版は、Kunos の 2 台の全コンパウンド・全熱の節・タイヤの lut の全行と比べて一致 0（<code>tests/test_tyres.py</code>。<code>refs/borrowed</code> が無い所では飛ばす）。lut のファイル名も <code>dirt_front.lut</code>・<code>dirt_rear.lut</code>・<code>tcurve_dirt.lut</code> に替えた。LOD の距離と <code>sounds.ini</code> の係数は、2026-11-30 にこの車の大きさ・速さから決めた自作の値に作り直した（<code>tools/own_values.py</code>。LOD は画面で車が 300・80・16・2 px になる距離で 0/11/43/213/1702 m、運転席の切り替えは LOD B の終わりの 43 m。Kunos の 2 台と一致しないことを <code>tests/test_release.py</code> で確かめる）。空力の表（<code>wing_body_AOA_CD/CL.lut</code>、壊れたときの抵抗）とブレーキの温度の曲線・COOL_SPEED_FACTOR も、HT81S と同じだった値を 2026-11-30 に自作に作り直した（<code>tests/test_own_tables.py</code>）。ほかの ini に残っていた HT81S と同じ小さな係数（<code>ai.ini</code> の GASGAIN・BRAKE_HINT・STEER_GAIN、<code>electronics.ini</code> の SLIP_RATIO_LIMIT・RATE_HZ、<code>engine.ini</code> の ALTITUDE_SENSITIVITY・LIMITER_HZ・COAST_DATA、<code>suspensions.ini</code> の [DAMAGE]、<code>damage.ini</code>、<code>car.ini</code> の PIT_STOP と露出、<code>drivetrain.ini</code> の変速の窓、<code>driver3d.ini</code> の変速の手の動き）も、2026-11-30 にこの車の自作の値に直した（2e69c8c。指示役の判断。HT81S・Kunos と一致しないことを <code>tests/test_own_small_values.py</code> で確かめる）。残る一致は、書式・切り替え（0・1）・ファイル名・どの車にもある FOV 60 などの既定の値</td></tr>
+<tr><td>借り物のファイル</td><td>無い。M5 の時点の zip の 55 ファイル（2026-11-30 の版は readme.txt と ratios_n.rto を足して 63）は <code>refs/borrowed/</code> のどのファイルともハッシュが一致せず、バイナリの文字列にも Kunos の車名は無い（<code>ks_</code> の当たりは <code>TreadBlocks_LF</code> の一部と AC の決まりのシェーダー名 <code>ksPerPixel</code> など）。エンジン音の bank は AC 公式の音の SDK のひな形から自作の道具で組んだ物で、ミキサーの GUID 30 件（<code>bus:/</code>・<code>vca:/</code>・<code>bank:/common</code>）は AC 本体と同じでないと鳴らないので SDK のまま。運転手の 3 点（<code>data/driver3d.ini</code>・<code>driver_base_pos.knh</code>・<code>animations/steer.ksanim</code>）と体の kn5 も自作。持ち替えの動きは Kunos MX-5 の <code>steer.ksanim</code> の型を読み取り、この体とハンドルに合わせて計算で作り直した（データは写していない）。2026-11-30 から <code>tools/validate.py</code> が、配る物（車のフォルダ・運転手の kn5・zip）に <code>refs/borrowed/</code> のファイルとその <code>data.acd</code> の中身と SHA256 が同じ物が無いことを毎回確かめる</td></tr>
+<tr><td>エンジン音の素材と許諾</td><td>実車のバギーの録音ではなく、Pixabay の録音 1 本（ID 163936「Mt9」、Yamaha MT-09 の 3 気筒とみられる走行中の音）から作った（<code>design/sound/samples.md</code>）。許諾は Pixabay Content License で、改変して作品に組み込むのは可、<b>手を加えない単体での配布は不可</b>。bank の音は離れた 2 区間を別々の倍率で移調して混ぜ、EQ と音量を掛けた合成で、切り出しのままの音は無い。2026-11-30 にユーザーが配布を前提にすると決めたので、素材の ID・作者・許諾を zip の <code>readme.txt</code> に書いた。録音に回転数の記録は無く、燃焼の周期を 3 気筒とみなした推定。アイドル（1,200 rpm）は約 0.5 倍、リミッター（9,000 rpm）は約 1.4 倍に移調。coast は load に EQ と音量を掛けた物。ホーン・風・タイヤ・ギア・バックファイアは素材が無く無音。ゲームの録音でピッチの誤差 1% 未満を測ったが、耳での確認はしていない</td></tr>
+<tr><td>AC のログのエラー</td><td>M5 までの試走のログに、この車のファイルによる ERROR が 2 種、毎回出ていた。<code>setup.ini</code> に <code>[GEAR_1]</code>〜<code>[GEAR_6]</code> が無い（<code>GEAR COULD NOT FIND GEAR_n</code>。M1 から）、<code>analog_instruments.ini</code> の <code>[WATER_TEMP]</code> に <code>LUT</code> が無い（M3 から）。<b>2026-11-30 にファイルを直した</b>（0ad81ab）: <code>setup.ini</code> に <code>[GEARS] USE_GEARSET=0</code> と <code>[GEAR_1]</code>〜<code>[GEAR_6]</code>、段ごとの候補 <code>ratios_1.rto</code>〜<code>ratios_6.rto</code>（今の比を真ん中に 4% 刻みで上下 3 つずつ。セットアップでギア比を選べる）、<code>[WATER_TEMP]</code> に <code>LUT=(40=0|120=180)</code>（文字盤の 40 °C −90°・120 °C +90° と合う）。<b>2026-11-30 の試走で確かめた</b>: 2 種とも消え、新しい <code>KEY_NOT_FOUND</code> も無い（<code>susp_drift_20261130_081419</code> ほか 4 本）。セットアップのギアの既定は drivetrain.ini のとおり（drag400 の 6 速で 1,000 rpm あたり 14.88 km/h、M5 と同じ）。§8-1 は合格</td></tr>
+<tr><td>配布の準備（2026-11-30）</td><td>ユーザーの指示「配布を前提とした対応」で入れた。名前は <b>Dash No01 Emperor</b>（ユーザー決定。<code>tools/naming.py</code> の 1 か所から <code>ui_car.json</code>・<code>car.ini</code> の <code>SCREEN_NAME</code>・readme に入れる）。フォルダ名 <code>dash_emperor</code>・ブランド <code>Original</code>・説明の「ミニ四駆」は今のまま（商標の扱いはユーザーが確かめている）。説明から「個人利用のみ・再配布不可」を外した。zip の直下と車のフォルダに <code>readme.txt</code>（日本語・英語。入れ方、確かめた CSP の版 0.3.0-preview619、CSP なしの範囲、エンジン音のクレジット、書体、AC と同じ値の説明。<code>tools/readme.py</code>）。<code>tools/validate.py</code> は readme の有無・借り物と同じ SHA256 のファイル・配布できない文言を毎回確かめる。作者は <b>poropi</b>（<code>ui_car.json</code> の <code>author</code> と readme）、配布・改変の条件は <b>CC BY-NC 4.0</b>（改変・再配布は可、営利は不可、作者の表示を残す。エンジン音の素材には Pixabay Content License が別にかかる）。どちらも 2026-11-30 ユーザー決定。readme にはダートのタイヤ（CSP 0.2.4 以降の <code>TYPE_HINT=GRAVEL</code>、SurfacesFX の推奨、空気圧の幅）も書く。計器の文字盤の数字は、macOS 付属の書体（Arial Narrow Bold・DIN Alternate Bold）から、配布してよい Barlow Condensed SemiBold・Barlow Semi Condensed Medium（v1.408、SIL Open Font License 1.1）で描き直した（ユーザー決定、依頼 04f、design a6f7334）。書体のファイルは配る物に入らず、readme に書体の名前と許諾を書く。主 kn5 の文字盤の絵が新しい <code>design/cockpit/interior_dial_print.png</code> と画素で同じことを <code>tests/test_release.py</code> で確かめる。空力の表 <code>wing_body_AOA_CD.lut</code> の形は HT81S MOD（他の作者の MOD）の値を Cd の比で縮めた物で、作り直していない</td></tr>
+<tr><td>峠 80 秒</td><td><b>2026-11-30 に確かめた</b>: <code>drive_yabitsu_20261130_081842</code> で動いていた時間 90.5 秒、ロールの最大 5.6°、1 輪の荷重 0 の連続なし、パッカー越えは最長 2 行（5.7 mm）（§8「ダートの試走の結果」）</td></tr>
+<tr><td>足まわりの端</td><td>試走で車体に加える力は静止から ±0.10 m まで（縮み側ストロークの約 55%）で、縮みきり・伸びきりそのものは撮っていない。ゲームの峠では前の travel がパッカーを 1 行（約 0.1 秒）だけ 9〜26 mm 越えた。後輪のばねはエンジン・フレームの陰で写真では見えない</td></tr>
+<tr><td>引き上げた後</td><td>試走で車体を引き上げて離すと、後輪が静止より約 85 mm 伸びたまま 1.5 秒以上止まる（ブレーキで止めたタイヤが横に滑れず戻れない、と推測。確かめていない）</td></tr>
+<tr><td>画像に無い所</td><td>右側面・右の翼端板・真上・底面・エンジンの前半分は推定（§4）</td></tr>
+<tr><td>路面</td><td>本物のオフロード（砂利が動く・わだち）は AC では再現できない。路面ごとの摩擦はコースの <code>surfaces.ini</code> が決め、車の側はタイヤの係数と CSP の <code>TYPE_HINT=GRAVEL</code>（CSP 0.2.4-preview1 以降。SurfacesFX を有効にし、砂の物理も変わる）だけ。SurfacesFX が砂利の上で何を変えるかは CSP の wiki に書かれていない。CSP なしでは <code>TYPE_HINT</code> は効かない（AC は知らない鍵として読み飛ばすとみなした。未確認）</td></tr>
+<tr><td>CSP なしの見え方</td><td>試走はすべて CSP ありで、CSP なしは確かめていない。ばねは CSP が無いと長さ固定（アーム・ダンパー・シャフトは AC 本体の <code>DIR_</code> で動く）。灯火は AC 本体の <code>lights.ini</code> にも書いたが、CSP なしで光るか、材質（塗装・青いキャノピー・発光）の見え方が変わるかは未確認</td></tr>
+<tr><td>リプレイ</td><td>アームが崩れないかは未確認（§5）</td></tr>
+<tr><td>運転席の照合画像</td><td><code>design/cockpit/compare/</code> は依頼 04b の時点の物で、写っている外装は 04（DASH!! と台座・灯火の直しの前）、運転手の脚は作者の着座に合わせる前（79c63b4 の前）。今の版では撮り直していない（ゲームの運転席の写真は <code>docs/progress/m5_day_drive.jpg</code>）</td></tr>
+</table></div>
+
+<h2 id="s10">10. 追加案（範囲外）と作る人に任せること</h2>
+<h3>私からの追加案（入れるかはユーザーが決める）</h3>
+<ul>
+<li>2 輪駆動・4 輪駆動の切り替え（セットアップで前の駆動を外す）</li>
+<li>ミニ四駆版の青いキャノピーとラジコン版の黒いキャノピーの 2 スキン</li>
+<li>夜のライトのまぶしさ・ライトガードの格子</li>
+</ul>
+<h3>作る人に任せること</h3>
+<ul>
+<li>作業の順番、流用する道具と書き直す道具の分け方（<code>kn5io.py</code>・<code>ksanim.py</code>・<code>fmod_build.py</code> などは流用できる見込み）</li>
+<li>シェーダの属性、LOD の三角形数と当たり判定の形</li>
+<li>エンジン音の素材（高回転の 3 気筒・UTV。Pixabay と AC の音の SDK から作る）</li>
+<li>油圧・水温・燃料の針を動かすか</li>
+</ul>
+</div>
+</body>
+</html>
